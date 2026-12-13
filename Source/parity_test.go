@@ -110,6 +110,15 @@ func TestReadBack(t *testing.T) {
 	if n == 0 {
 		t.Fatal("Kein gültiges Profil")
 	}
+	source, err := loadStore(filepath.Join(dir, "go-v1.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	exported, err := loadStore(filepath.Join(dir, "f04.json"))
+	if err != nil || !reflect.DeepEqual(source, exported) {
+		t.Fatal("F04-Export weicht ab", err)
+	}
+	t.Log("F04-Export aller vier Profile identisch")
 	t.Logf("%d gültige Stores in Go identisch zurückgelesen", n)
 }
 

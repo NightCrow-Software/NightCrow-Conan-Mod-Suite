@@ -59,3 +59,23 @@ Keine produktiven Profile oder Spielmoddateien sind enthalten. Original-ZIPs bef
 ## F03 · NightCrow Conan Mod Suite
 
 [Prüfanleitung und Grenzen](docs/F03-BERICHT.md) für den separaten WPF-Launcher. Nach ./scripts/Compare.ps1 und ./scripts/Publish-Launcher.ps1 den gesamten Ordner build/Launcher verwenden. Mit NightCrow.ConanModSuite.exe --offline ohne Workshop-Netzwerk starten. Der normale Start liest lokale Bibliotheken und fragt öffentliche Workshop-Daten automatisch ab. F04 bleibt gesperrt.
+
+
+## F04 · Profilwerkzeuge
+
+[Prüfanleitung](docs/F04-BERICHT.md) für Profilvergleich, Importvorschau, lokale Workshop-ID-Liste, Export und Originalkopie. Der aktuelle Launcher-Build liegt nach ./scripts/Publish-Launcher.ps1 unter build/Launcher-F04. Der F03-Abschnitt beschreibt den vorherigen Stand.
+
+
+## F05 · Workshop und Server
+
+[Abnahmeanleitung](docs/F05-BERICHT.md) für den aktuellen Launcher in build/Launcher-F05. Unter Profilwerkzeuge → Workshop / Server eine öffentliche Kollektion oder eine bestätigte Serverliste prüfen. Nur eindeutig zugeordnete Einträge lassen sich als Profil B bestätigen. Die Abschnitte F03 und F04 beschreiben frühere Prüfstände.
+
+
+## F06 · Diagnose und Hinweise
+
+[Prüfanleitung](docs/F06-BERICHT.md) für den aktuellen Launcher in build/Launcher-F06. Diagnose unten rechts öffnet die lokale Log-, Regel-, Zeit- und SHA-256-Prüfung. Für die Beispiele im Offline-Modus starten. Die vorherigen Abschnitte beschreiben frühere Prüfstände.
+
+
+## F07 · Spiel und Modliste
+
+[Prüfanleitung und Rückfall](docs/F07-BERICHT.md) für build/Launcher-F07. Spiel & Modliste unten rechts öffnet die Vorschau. Die bestätigte Anwendung schreibt jetzt die echte Modliste. Die Simulation mit den eingebauten Testprofilen bleibt schreibgeschützt. Für den ersten Start eine Profilkopie verwenden. Alle vorherigen Abschnitte beschreiben frühere Prüfstände.

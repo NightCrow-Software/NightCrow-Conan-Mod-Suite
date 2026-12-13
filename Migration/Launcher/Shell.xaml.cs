@@ -60,7 +60,7 @@ public partial class Shell : Window
         feed = new(files, http);
         InitializeComponent();
         emblem = new BitmapImage(new Uri("pack://application:,,,/Art/NightCrow-Emblem.png"));
-        try { offline = test || startOffline || File.Exists(files.Location("offline.flag")); }
+        try { manualOnly = File.Exists(files.Location("manual.flag")); offline = test || startOffline || File.Exists(files.Location("offline.flag")); }
         catch (Exception error) when (Feed.IsFileError(error)) { offline = true; }
         Loaded += async (_, _) =>
         {
@@ -74,7 +74,7 @@ public partial class Shell : Window
         Closed += (_, _) => { closed = true; job.Cancel(); http.Dispose(); };
     }
 
-    private bool Discard() => !Dirty || MessageBox.Show(this, "Die Reihenfolge wurde nur in der Vorschau geändert. Entwurf verwerfen?",
+    private bool Discard() => !Dirty || MessageBox.Show(this, "Der Profilentwurf wurde nicht in der Profilablage gespeichert. Entwurf verwerfen?",
         "NightCrow", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
 
     private void Resize(object sender, SizeChangedEventArgs e)
@@ -90,7 +90,7 @@ public partial class Shell : Window
         Hero.Height = Math.Clamp(height * .235, 148, 220);
         HeroText.MaxWidth = Math.Max(310, (width - Side.Width.Value - 64) * .58);
         Banner.Visibility = width < 890 ? Visibility.Collapsed : Visibility.Visible;
-        RefreshLabel.Text = width < 980 ? "Workshop" : "Workshop aktualisieren";
+        RefreshLabel.Text = width < 1100 ? "Workshop" : "Workshop aktualisieren";
         Adjust(height);
     }
     private void Adjust(double? h = null)
@@ -164,6 +164,26 @@ public partial class Shell : Window
     {
         if (!loading && Discard()) await LoadProfiles(Sample, true);
     }
+    private bool portableStore;
+    private static byte[] NameDigest(Profile p) => System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Name));
+    private int InitialSelection(ProfileRow[] rows)
+    {
+        if (rows.Length == 0) return -1;
+        if (!portableStore) return 0;
+        try
+        {
+            var path = files.Location("last-profile.bin");
+            if (File.Exists(path))
+            {
+                var digest = PortableFiles.Read(path, 32);
+                int i = Array.FindIndex(rows, r => NameDigest(r.Profile).SequenceEqual(digest));
+                if (i >= 0) return i;
+            }
+        }
+        catch (Exception ex) when (Feed.IsFileError(ex)) { }
+        return 0;
+    }
+
     private async Task LoadProfiles(string path, bool sample, bool starting = false)
     {
         loading = true;
@@ -172,15 +192,17 @@ public partial class Shell : Window
         {
             var imported = await Task.Run(() => Portable.OpenAsync(path));
             if (closed) return;
+            initialBytes = imported.Original;
             example = sample || Match.Equals(Path.GetFullPath(path), Sample);
             editing = true;
             var rows = imported.Data.Profiles.Select(p => new ProfileRow(p, ReadCover(p.Name))).ToArray();
             Profiles.ItemsSource = rows;
-            Profiles.SelectedIndex = rows.Length > 0 ? 0 : -1;
+            portableStore = !testing && !example && Match.Equals(Path.GetFullPath(path), Path.Combine(AppContext.BaseDirectory, "Profiles.json"));
+            Profiles.SelectedIndex = InitialSelection(rows);
             editing = false;
             EmptyProfile.Text = rows.Length == 0 ? "Keine Profile enthalten" : "";
             EmptyProfile.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-            original = draft = rows.FirstOrDefault()?.Profile;
+            original = draft = (Profiles.SelectedItem as ProfileRow)?.Profile;
             thumbs.Clear(); pictureNotes.Clear(); syncNote = cacheNote = "";
             Go(0); if (!starting) Schedule();
         }
@@ -200,6 +222,11 @@ public partial class Shell : Window
             editing = false; return;
         }
         original = draft = row.Profile;
+        if (portableStore)
+        {
+            try { files.Save("last-profile.bin", NameDigest(row.Profile)); }
+            catch (Exception ex) when (Feed.IsFileError(ex)) { cacheNote = "Letzte Auswahl nicht gespeichert"; }
+        }
         filter = 0; Query.Clear(); Render(); Schedule();
     }
 
@@ -240,7 +267,7 @@ public partial class Shell : Window
         catch (Exception ex) when (Feed.IsFileError(ex)) { Status.Text = "Bild nicht verwendbar. PNG/JPEG bis 12 MiB und 20 MP, Schreibrechte prüfen."; }
         finally { editing = false; }
     }
-    private async void ScanClicked(object sender, RoutedEventArgs e) { manual = null; await Scan(); }
+    private async void ScanClicked(object sender, RoutedEventArgs e) { manual = null; chosenGame = null; extraWorkshops.Clear(); await Scan(); }
     private async void Browse(object sender, RoutedEventArgs e)
     {
         if (scanning) return;
@@ -276,22 +303,37 @@ public partial class Shell : Window
         catch (Exception ex) when (Feed.IsFileError(ex)) { cacheNote = "Modus nur für diese Sitzung"; }
         Schedule(); Render();
     }
+    private bool manualOnly;
+    private void ToggleAuto(object sender, RoutedEventArgs e)
+    {
+        if (offline || example || testing) return;
+        try
+        {
+            if (manualOnly) File.Delete(files.Location("manual.flag"));
+            else files.Save("manual.flag", [1]);
+            manualOnly = !manualOnly;
+            Schedule();
+            ShowStatus();
+        }
+        catch (Exception ex) when (Feed.IsFileError(ex)) { Status.Text = "Abrufmodus nicht speicherbar."; }
+    }
+
     private void RefreshClicked(object sender, RoutedEventArgs e)
     {
-        if (!offline && !example && !testing) Schedule();
+        if (!offline && !example && !testing) Schedule(true);
     }
     private string[] Ids() => scan.Items.Select(x => x.Mod.WorkshopId)
         .Concat(draft?.Mods.Select(m => m.WorkshopId) ?? []).Where(Mod.IsId).Distinct().ToArray();
-    private void Schedule()
+    private void Schedule(bool explicitRefresh = false)
     {
         job.Cancel();
         var prior = running;
         var next = new CancellationTokenSource();
         job = next;
         var epoch = ++revision;
-        running = Update(prior, epoch, next.Token);
+        running = Update(prior, epoch, next.Token, offline || (manualOnly && !explicitRefresh));
     }
-    private async Task Update(Task? prior, int epoch, CancellationToken cancel)
+    private async Task Update(Task? prior, int epoch, CancellationToken cancel, bool cacheOnlyMode)
     {
         try
         {
@@ -304,10 +346,10 @@ public partial class Shell : Window
             var invalid = await Task.Run(() => feed.ReadCache(ids), cancel);
             if (epoch != revision) return;
             cacheNote = invalid == 0 ? "" : $"{invalid} beschädigte Cache-Einträge";
-            syncNote = offline ? "Offline · Cache" : scanning ? "Warte auf Scan" : "Workshop wird aktualisiert …";
+            syncNote = offline ? "Offline · Cache" : cacheOnlyMode ? "Manuell · Cache" : scanning ? "Warte auf Scan" : "Workshop wird aktualisiert …";
             Render();
             if (scanning) return;
-            if (!offline)
+            if (!cacheOnlyMode)
             {
                 await Pictures(true);
                 if (epoch != revision) return;
@@ -318,7 +360,7 @@ public partial class Shell : Window
                 if (report.Warnings.Length != 0) syncNote += " · " + string.Join(" · ", report.Warnings);
                 Render();
             }
-            int failures = await Pictures(offline);
+            int failures = await Pictures(cacheOnlyMode);
             if (epoch != revision) return;
             if (failures > 0) syncNote += $" · {failures} Bildhinweise";
             Render();
@@ -360,6 +402,8 @@ public partial class Shell : Window
     private void ShowStatus()
     {
         Status.Text = string.Join("   ·   ", new[] { example ? "Testprofile" : scanNote, syncNote, cacheNote }.Where(s => s.Length > 0));
+        AutoMode.Content = manualOnly ? "Manuell" : "Auto";
+        AutoMode.IsEnabled = !offline && !example && !testing;
         Online.Content = example || offline ? "Offline" : "Online";
         Online.IsEnabled = !example && !testing;
         ScanButton.IsEnabled = Folder.IsEnabled = !scanning && !example && !testing;

@@ -1,0 +1,61 @@
+<Window x:Class="NightCrow.Launcher.ServerWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NightCrow  ·  Workshop und Server" Icon="Art/NightCrow.ico" Width="980" Height="662" MinWidth="720" MinHeight="460"
+ WindowStartupLocation="CenterOwner" Background="#090F16" FontFamily="Segoe UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#101B25"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="CaretBrush" Value="White"/><Setter Property="Padding" Value="8,6"/><Setter Property="BorderBrush" Value="#345066"/>
+  </Style>
+ </Window.Resources>
+ <Grid Background="#090F16" Margin="20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <Image Source="Art/NightCrow-Emblem.png" Width="46" Margin="0,0,12,0"/>
+   <StackPanel><TextBlock Text="Workshop und Server" FontSize="23" FontWeight="SemiBold"/>
+    <TextBlock Text="Nur Vorschau   /   Keine Abos, keine Spieländerungen" Style="{StaticResource Sub}"/></StackPanel>
+  </DockPanel>
+  <DockPanel Grid.Row="1" Margin="0,15,0,10">
+   <Button x:Name="Fetch" Content="Kollektion laden" Click="LoadSteam" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+   <TextBlock Text="Steam-Link oder ID" Margin="0,0,10,0"/>
+   <TextBox x:Name="Link" MaxLength="2048" AutomationProperties.Name="Steam-Kollektion"/>
+  </DockPanel>
+  <DockPanel Grid.Row="2" Margin="0,0,0,10">
+   <Button DockPanel.Dock="Right" Content="Liste prüfen" Click="CheckList" Margin="8,0,0,0"/>
+   <Button DockPanel.Dock="Right" Content="TXT öffnen …" Click="ReadList"/>
+   <TextBlock Text="Serverliste   /   Eine Workshop-ID je Zeile" Foreground="{StaticResource Ice}"/>
+  </DockPanel>
+  <Grid Grid.Row="3">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="0.8*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+   <TextBox x:Name="Input" TextChanged="Invalidate" AcceptsReturn="True" MaxLength="0" VerticalScrollBarVisibility="Auto"
+    HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" AutomationProperties.Name="Serverliste"/>
+   <Border Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Box}" Padding="10">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Text="POSITION   /   QUELLE UND PAK" Style="{StaticResource Label}" Margin="6,2,0,10"/>
+     <ListBox x:Name="Rows" AutomationProperties.Name="Zuordnung" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemTemplate><DataTemplate>
+       <DockPanel Margin="6">
+        <TextBlock Text="{Binding Position}" Width="38" Foreground="{StaticResource Ice}"/>
+        <TextBlock Text="{Binding Status}" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+        <StackPanel><TextBlock Text="{Binding Pak}" ToolTip="{Binding Pak}" TextWrapping="Wrap"/>
+         <TextBlock Text="{Binding Id}" Style="{StaticResource Sub}"/></StackPanel>
+       </DockPanel>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <StackPanel Grid.Row="4" Margin="0,10">
+   <TextBlock Text="Mehrere PAKs je ID einzeln angeben, z. B. 900001|Set/Kern.pak oder lokal|Zusatz.pak" Style="{StaticResource Sub}"/>
+   <TextBlock x:Name="Info" TextWrapping="Wrap" Foreground="{StaticResource Ice}" Margin="0,5,0,0"/>
+  </StackPanel>
+  <DockPanel Grid.Row="5">
+   <Button x:Name="Apply" Content="Als Profil B übernehmen" Click="Confirm" DockPanel.Dock="Right" IsEnabled="False" Margin="8,0,0,0"/>
+   <TextBlock Text="Profilname" Margin="0,0,10,0"/>
+   <TextBox x:Name="ProfileName" Text="Serverprofil" AutomationProperties.Name="Profilname"/>
+  </DockPanel>
+ </Grid>
+</Window>

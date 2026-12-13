@@ -79,16 +79,19 @@ try
         foreach (var late in new[] {true,false})
         {
             var service = new Replacement(new Probe(late ? GameState.Stopped : state,state));
-            try { service.ReplaceTestList(local,wk,[]); throw new Exception("Prozessschutz"); }
+            try { service.ReplaceList(local,wk,[],()=>{}); throw new Exception("Prozessschutz"); }
             catch (InvalidOperationException) {}
             Require(File.ReadAllBytes(target).SequenceEqual(original),"Abbruch");
         }
     }
     var writer = new Replacement(new Probe(GameState.Stopped,GameState.Stopped));
-    var backup = writer.ReplaceTestList(local,wk,[]);
+    var backup = writer.ReplaceList(local,wk,[],()=>{});
     Require(File.ReadAllBytes(backup!).SequenceEqual(original) && File.ReadAllBytes(target).Length==0,"Vanilla");
-    writer.ReplaceTestList(local,wk,File.ReadAllBytes(backup!));
+    writer.ReplaceList(local,wk,File.ReadAllBytes(backup!),()=>{});
     Require(File.ReadAllBytes(target).SequenceEqual(original),"Restore");
+    GameTests.Run(root.FullName);
+    await DiagnosisTests.Run(root.FullName);
+    ExchangeTests.Run(args[0]);
     await FeedTests.Run(root.FullName);
     using (var output = new FileStream(Path.Combine(args[0],"roundtrip.json"),FileMode.CreateNew,FileAccess.Write))
         JsonSerializer.Serialize(output,roundtrips);
