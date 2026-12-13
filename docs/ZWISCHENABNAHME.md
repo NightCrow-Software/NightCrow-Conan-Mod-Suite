@@ -1,8 +1,8 @@
 # Zwischenabnahme F01/F02 · 13.12.2026
 
-**10 von 11 bestanden, 1 offen.** Die Projektleitung hat das Laden eines bestehenden Profils mit 67 Einträgen im WPF-Prüfbuild bestätigt. Der vollständige praktische Vergleich der Reihenfolge mit Go steht noch aus. [Windows-CI des Prüfbuilds](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/actions/runs/49104433739) erfolgreich. Private Profildaten und Screenshots werden nicht übernommen.
+**11 von 11 bestanden. Die praktische Zwischenabnahme F01/F02 ist abgeschlossen.** Die Projektleitung hat das Laden eines bestehenden Profils mit 67 Einträgen im WPF-Prüfbuild bestätigt. Die Projektleitung bestätigt die Übereinstimmung aller 67 Positionen mit Go. [Windows-CI des Prüfbuilds](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/actions/runs/49104433739) erfolgreich. Private Profildaten und Screenshots werden nicht übernommen.
 
-Die früheren Stände 7/11 und 9/11 sind überholt. Die beiden Workshop-Anzeigen waren zunächst ungeprüft, weil der manuelle Abruf übersehen wurde. Die Projektleitung hat F01 praktisch abgenommen. Eine Stable-Freigabe steht aus.
+Die früheren Stände 7/11, 9/11 und 10/11 sind überholt. Die beiden Workshop-Anzeigen waren zunächst ungeprüft, weil der manuelle Abruf übersehen wurde. Die Projektleitung hat F01 praktisch abgenommen. Eine Stable-Freigabe steht aus.
 
 | Nr. | Praktischer Prüfpunkt | Ergebnis |
 |---|---|---|
@@ -16,7 +16,7 @@ Die früheren Stände 7/11 und 9/11 sind überholt. Die beiden Workshop-Anzeigen
 | 8 | Workshop-Modnamen werden angezeigt | Bestanden |
 | 9 | Workshop-Vorschaubilder werden angezeigt | Bestanden |
 | 10 | WPF liest eine Kopie eines bestehenden Profils | Bestanden |
-| 11 | Reihenfolge in Go und WPF stimmt für das bestehende Profil überein | Offen, praktisch unbestätigt |
+| 11 | Reihenfolge in Go und WPF stimmt für das bestehende Profil überein | Bestanden |
 
 Nach „Workshop-Daten laden“ wurden 74 Workshop-Einträge erfolgreich geladen, 0 blieben offen. Dies belegt die Punkte 8 und 9 im berichteten Lauf. Die Anzahl ist kein zusätzlicher Prüfpunkt. Die Zuordnung zu den Builds erfolgt über die Bezeichnungen der Projektleitung. Ein Hashvergleich auf dem Zweitrechner wurde nicht gemeldet.
 
