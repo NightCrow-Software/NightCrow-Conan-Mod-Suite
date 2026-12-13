@@ -59,3 +59,8 @@ Keine produktiven Profile oder Spielmoddateien sind enthalten. Original-ZIPs bef
 ## F03 · NightCrow Conan Mod Suite
 
 [Prüfanleitung und Grenzen](docs/F03-BERICHT.md) für den separaten WPF-Launcher. Nach ./scripts/Compare.ps1 und ./scripts/Publish-Launcher.ps1 den gesamten Ordner build/Launcher verwenden. Mit NightCrow.ConanModSuite.exe --offline ohne Workshop-Netzwerk starten. Der normale Start liest lokale Bibliotheken und fragt öffentliche Workshop-Daten automatisch ab. F04 bleibt gesperrt.
+
+
+## F04 · Profilwerkzeuge
+
+[Prüfanleitung](docs/F04-BERICHT.md) für Profilvergleich, Importvorschau, lokale Workshop-ID-Liste, Export und Originalkopie. Der aktuelle Launcher-Build liegt nach ./scripts/Publish-Launcher.ps1 unter build/Launcher-F04. Der F03-Abschnitt beschreibt den vorherigen Stand.

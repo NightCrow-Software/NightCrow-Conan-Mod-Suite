@@ -1,0 +1,66 @@
+<Window x:Class="NightCrow.Launcher.ToolsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NightCrow  ·  Profilwerkzeuge" Icon="Art/NightCrow.ico" Width="1040" Height="706"
+ MinWidth="720" MinHeight="480" WindowStartupLocation="CenterOwner" Background="#090F16" FontFamily="Segoe UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#101B25"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="CaretBrush" Value="White"/><Setter Property="Padding" Value="9,7"/>
+   <Setter Property="BorderBrush" Value="#345066"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <DataTemplate x:Key="NameRow"><TextBlock Foreground="#08131F" Text="{Binding Name}"/></DataTemplate>
+ </Window.Resources>
+ <Grid Background="#090F16" Margin="20,16">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <Button DockPanel.Dock="Right" Content="JSON importieren …" Click="ImportFile"/>
+   <Button x:Name="Backup" DockPanel.Dock="Right" Content="Original sichern …" Click="SaveOriginal" Margin="0,0,8,0" ToolTip="Bytegenaue Kopie der beim Öffnen gelesenen Profilablage"/>
+   <Image Source="Art/NightCrow-Emblem.png" Width="44" Margin="0,0,12,0"/>
+   <StackPanel><TextBlock Text="Profilwerkzeuge" FontSize="23" FontWeight="SemiBold"/>
+    <TextBlock Text="Nur Vorschau   /   Export ausschließlich als neue Datei" Style="{StaticResource Sub}"/></StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1" Margin="0,14,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="36"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel><TextBlock Style="{StaticResource Label}" Text="A   /   AUSGANGSPROFIL" Margin="0,0,0,5"/>
+    <ComboBox x:Name="LeftProfile" Height="32" ItemTemplate="{StaticResource NameRow}" SelectionChanged="RefreshView" AutomationProperties.Name="Ausgangsprofil"/></StackPanel>
+   <TextBlock Grid.Column="1" Text="→" Foreground="{StaticResource Ice}" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+   <StackPanel Grid.Column="2"><TextBlock x:Name="Target" Style="{StaticResource Label}" Text="B   /   ZIELPROFIL" Margin="0,0,0,5"/>
+    <ComboBox x:Name="RightProfile" Height="32" ItemTemplate="{StaticResource NameRow}" SelectionChanged="RefreshView" AutomationProperties.Name="Zielprofil"/></StackPanel>
+  </Grid>
+  <DockPanel Grid.Row="2">
+   <Button DockPanel.Dock="Right" Content="Sammlung ansehen" Click="Collection" Margin="8,0,0,0"/>
+   <Button DockPanel.Dock="Left" Content="Profile vergleichen" Click="Compare" Margin="0,0,8,0"/>
+   <TextBlock DockPanel.Dock="Left" Text="IDs" Margin="3,0,7,0"/>
+   <TextBox x:Name="Ids" AutomationProperties.Name="Workshop-IDs" ToolTip="Workshop-IDs getrennt durch Leerzeichen oder Kommas" MaxLength="48000"/>
+  </DockPanel>
+  <TextBlock x:Name="Counts" Grid.Row="3" Margin="0,12" Foreground="{StaticResource Ice}" TextWrapping="Wrap"/>
+  <Border Grid.Row="4" Style="{StaticResource Box}" Padding="10">
+   <DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="8,3,22,8">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="40"/><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="128"/><ColumnDefinition Width="98"/></Grid.ColumnDefinitions>
+     <TextBlock Text="ÄNDERUNG" Style="{StaticResource Label}"/><TextBlock Grid.Column="1" Text="A"/><TextBlock Grid.Column="2" Text="B"/>
+     <TextBlock Grid.Column="3" Text="PAK" Style="{StaticResource Label}"/><TextBlock Grid.Column="4" Text="QUELLE" Style="{StaticResource Label}"/><TextBlock Grid.Column="5" Text="BESTAND" Style="{StaticResource Label}"/>
+    </Grid>
+    <ListBox x:Name="Rows" AutomationProperties.Name="Vergleich" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+     <ListBox.ItemTemplate><DataTemplate>
+      <Grid Margin="7,6">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition Width="40"/><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="128"/><ColumnDefinition Width="98"/></Grid.ColumnDefinitions>
+       <TextBlock Text="{Binding Change}" Foreground="{StaticResource Ice}"/><TextBlock Grid.Column="1" Text="{Binding Before}"/><TextBlock Grid.Column="2" Text="{Binding After}"/>
+       <TextBlock Grid.Column="3" Text="{Binding Pak}" ToolTip="{Binding Pak}"/><TextBlock Grid.Column="4" Text="{Binding Source}" ToolTip="{Binding Source}" Style="{StaticResource Sub}"/><TextBlock Grid.Column="5" Text="{Binding State}"/>
+      </Grid>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </DockPanel>
+  </Border>
+  <DockPanel Grid.Row="5" Margin="0,12,0,8" x:Name="Actions">
+   <Button DockPanel.Dock="Right" Content="B exportieren …" Click="Export" Margin="8,0,0,0"/>
+   <Button DockPanel.Dock="Right" x:Name="Bundle" ToolTip="Alle ursprünglichen Profile und B unter neuem Namen" Content="Alle + B als Kopie …" Click="Export" Margin="8,0,0,0"/>
+   <TextBlock Text="Name für B" Margin="0,0,10,0"/>
+   <TextBox x:Name="NewName" AutomationProperties.Name="Exportname des Zielprofils"/>
+  </DockPanel>
+  <TextBlock Grid.Row="6" x:Name="Note" Style="{StaticResource Sub}" TextWrapping="Wrap" Text="Für die lokale Sammlungsvorschau oben Workshop-IDs eingeben. Keine Abos oder Downloads."/>
+ </Grid>
+</Window>

@@ -18,7 +18,7 @@ try {
 } finally {
     Pop-Location
     $env:NC_PARITY_DIR = $prior
-    foreach ($name in 'cases.json','go.json','roundtrip.json','acceptance.json','go-v1.json') {
+    foreach ($name in 'cases.json','go.json','roundtrip.json','acceptance.json','go-v1.json','f04.json','backup.json') {
         $path = Join-Path $temp.FullName $name
         if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
     }

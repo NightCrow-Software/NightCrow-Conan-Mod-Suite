@@ -172,6 +172,7 @@ public partial class Shell : Window
         {
             var imported = await Task.Run(() => Portable.OpenAsync(path));
             if (closed) return;
+            initialBytes = imported.Original;
             example = sample || Match.Equals(Path.GetFullPath(path), Sample);
             editing = true;
             var rows = imported.Data.Profiles.Select(p => new ProfileRow(p, ReadCover(p.Name))).ToArray();

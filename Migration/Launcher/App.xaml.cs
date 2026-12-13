@@ -43,9 +43,9 @@ public partial class Shell
     internal async Task Check(bool preview)
     {
         static void Verify(bool value) { if (!value) throw new InvalidOperationException("Launcher-Selbsttest"); }
-        void Draw(string name, int w, int h)
+        void Draw(string name, int w, int h, Window? extra = null)
         {
-            var root = (Grid)Content;
+            var root = (Grid)(extra ?? this).Content;
             Width = w; Height = h; LayoutFor(w, h);
             root.Measure(new Size(w, h)); root.Arrange(new Rect(0, 0, w, h)); root.UpdateLayout();
             if (!preview) return;
@@ -53,7 +53,7 @@ public partial class Shell
             frame.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(frame));
-            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F03-" + name + ".png"));
+            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F04-" + name + ".png"));
             encoder.Save(file);
         }
         Render(); Draw("Start", 1280, 790);
@@ -61,6 +61,17 @@ public partial class Shell
         Verify(example);
         Verify(Profiles.Items.Count == 4 && Mods.Items.Count == 5);
         Draw("Klein", 760, 525); Draw("Profil", 1280, 790);
+        var tools = Tools();
+        Verify(tools.Rows.Items.Count == 5);
+        Verify(tools.Build(false).Profiles.Single().Mods.SequenceEqual(((ProfileRow)Profiles.Items[1]).Profile.Mods));
+        Draw("Vergleich", 980, 610, tools);
+        tools.NewName.Text = "Kopie";
+        Verify(tools.Build(true).Profiles.Length == 5);
+        Verify(tools.Backup.IsEnabled);
+        tools.Close();
+        var emptyTools=new ToolsWindow([],null,null,default,new ScanResult([],0,0));
+        Verify(!emptyTools.Actions.IsEnabled && !emptyTools.Backup.IsEnabled);
+        emptyTools.Close();
         var order = draft!.Mods.ToArray();
         Go(2); Reorder(0, 4); Verify(Dirty && draft.Mods[4] == order[0]);
         Reorder(4, 0); Verify(!Dirty && order.SequenceEqual(draft.Mods));
