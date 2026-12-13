@@ -1,0 +1,4 @@
+# Synthetische Regeln ausschließlich für Testprofil 01
+braucht|900001|900004|Demo A
+konflikt|900001|900002|Demo B
+braucht|900002|900003|Demo C

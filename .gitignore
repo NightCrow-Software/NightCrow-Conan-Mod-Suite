@@ -67,3 +67,14 @@ secrets.*
 *.img
 *.mp4
 .nightcrow-*
+
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Freigegebene Markenassets und private Launcher-Daten
+!Migration/Launcher/Art/NightCrow-*.png
+**/NightCrowData/
+**/NightCrowData-*/

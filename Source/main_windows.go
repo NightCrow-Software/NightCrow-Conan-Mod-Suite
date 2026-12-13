@@ -358,7 +358,20 @@ func apply(play bool) {
 		msg("Spielstatus nicht sicher: Änderung abgebrochen.")
 		return
 	}
-	b, e := applyList(game, filepath.Join(home, "Backups"), active, all)
+	guard := func() error {
+		running, e := gameRunning()
+		if e != nil || running {
+			return fmt.Errorf("Spielstatus nicht sicher")
+		}
+		if play {
+			gs := findGames(libraryPaths(roots()))
+			if len(gs) != 1 || norm(filepath.Clean(gs[0])) != norm(filepath.Clean(game)) {
+				return fmt.Errorf("Steam-Startziel nicht eindeutig. Keine Änderung.")
+			}
+		}
+		return nil
+	}
+	b, e := applyGuarded(game, filepath.Join(home, "Backups"), active, all, guard)
 	if e != nil {
 		errMsg(e)
 		return

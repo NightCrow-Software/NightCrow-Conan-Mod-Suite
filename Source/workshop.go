@@ -39,7 +39,7 @@ func workshopIDs(all []Installed, active []Mod) []string {
 	seen := map[string]bool{}
 	out := []string{}
 	add := func(id string) {
-		if numeric.MatchString(id) && !seen[id] {
+		if validID(id) && !seen[id] {
 			seen[id] = true
 			out = append(out, id)
 		}
@@ -54,6 +54,14 @@ func workshopIDs(all []Installed, active []Mod) []string {
 }
 func fetchWorkshop(client *http.Client, endpoint string, ids []string) (map[string]WorkshopInfo, error) {
 	out := map[string]WorkshopInfo{}
+	for _, id := range ids {
+		if !validID(id) {
+			return out, fmt.Errorf("Ungültige ID")
+		}
+	}
+	secure := *client
+	secure.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	client = &secure
 	for start := 0; start < len(ids); start += 50 {
 		end := start + 50
 		if end > len(ids) {
@@ -79,13 +87,23 @@ func fetchWorkshop(client *http.Client, endpoint string, ids []string) (map[stri
 			resp.Body.Close()
 			return out, fmt.Errorf("Steam HTTP %d", resp.StatusCode)
 		}
-		e = json.NewDecoder(io.LimitReader(resp.Body, 16<<20)).Decode(&result)
+		data, readErr := io.ReadAll(io.LimitReader(resp.Body, (16<<20)+1))
+		if readErr != nil {
+			e = readErr
+		} else if len(data) > 16<<20 {
+			e = fmt.Errorf("Antwort zu groß")
+		} else {
+			e = json.Unmarshal(data, &result)
+		}
 		resp.Body.Close()
 		if e != nil {
 			return out, e
 		}
+		if result.Response.Items == nil {
+			return out, fmt.Errorf("Antwortstruktur fehlt")
+		}
 		for _, m := range result.Response.Items {
-			if allowed[m.ID] && m.Result == 1 && (m.App == 440900 || m.App == 0) && strings.TrimSpace(m.Title) != "" {
+			if allowed[m.ID] && m.Result == 1 && m.App == 440900 && strings.TrimSpace(m.Title) != "" {
 				out[m.ID] = m
 			}
 		}
@@ -94,7 +112,7 @@ func fetchWorkshop(client *http.Client, endpoint string, ids []string) (map[stri
 }
 func previewAllowed(raw string) bool {
 	u, e := url.Parse(raw)
-	if e != nil || u.Scheme != "https" || u.User != nil {
+	if e != nil || u.Scheme != "https" || u.User != nil || u.Port() != "" {
 		return false
 	}
 	h := strings.ToLower(u.Hostname())
@@ -177,4 +195,21 @@ func saveJSON(path string, v any) error {
 		return e
 	}
 	return atomicWrite(path, b)
+}
+
+func workshopError(e error) string {
+	if t, ok := e.(interface{ Timeout() bool }); ok && t.Timeout() {
+		return "Zeitüberschreitung"
+	}
+	if strings.HasPrefix(e.Error(), "Steam HTTP ") {
+		return e.Error()
+	}
+	return "Steam-Abruf unvollständig"
+}
+func previewPath(home, id string, w WorkshopInfo) string {
+	legacy := filepath.Join(home, "WorkshopPreviews", id+".img")
+	if w.Preview == "" {
+		return legacy
+	}
+	return filepath.Join(home, "WorkshopPreviews", fmt.Sprintf("%s-%x.img", id, sha256.Sum256([]byte(fmt.Sprint(w.Updated, "|", w.Preview)))))
 }
