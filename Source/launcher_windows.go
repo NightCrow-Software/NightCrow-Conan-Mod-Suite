@@ -30,11 +30,19 @@ const (
 var metadata = map[string]WorkshopInfo{}
 var settings Settings
 var metaBusy, online bool
+var requested []string
+var cacheInvalid, settingsInvalid bool
 var metaResult = make(chan struct {
 	M map[string]WorkshopInfo
 	E error
 }, 1)
-var previewResults = make(chan string, 16)
+
+type previewResult struct {
+	id, path string
+	err      error
+}
+
+var previewResults = make(chan previewResult, 16)
 var pending = map[string]bool{}
 var selectedMod Mod
 var currentProfile string
@@ -46,17 +54,34 @@ var dragging bool
 var panels []rect
 
 func readAux() {
-	b, _ := os.ReadFile(filepath.Join(home, "WorkshopCache.json"))
-	_ = json.Unmarshal(b, &metadata)
-	if metadata == nil {
-		metadata = map[string]WorkshopInfo{}
+	b, e := os.ReadFile(filepath.Join(home, "WorkshopCache.json"))
+	if !os.IsNotExist(e) {
+		var data map[string]WorkshopInfo
+		if e != nil || json.Unmarshal(b, &data) != nil || data == nil {
+			cacheInvalid = true
+		} else {
+			for id, m := range data {
+				if validID(id) && id == m.ID && m.Result == 1 && m.App == 440900 {
+					metadata[id] = m
+				}
+			}
+		}
 	}
-	b, _ = os.ReadFile(filepath.Join(home, "LauncherSettings.json"))
-	_ = json.Unmarshal(b, &settings)
+	b, e = os.ReadFile(filepath.Join(home, "LauncherSettings.json"))
+	if !os.IsNotExist(e) && (e != nil || decodeStrict(b, &settings) != nil) {
+		settingsInvalid = true
+		settings = Settings{}
+	}
+
 }
 func rememberProfile(name string) {
 	currentProfile = name
 	settings.LastProfile = name
+	if settingsInvalid {
+		status("Einstellungen beschädigt, Speichern gesperrt")
+		loadProfileImage()
+		return
+	}
 	if e := saveJSON(filepath.Join(home, "LauncherSettings.json"), settings); e != nil {
 		status("Profilwahl konnte nicht gespeichert werden: " + e.Error())
 	}
@@ -83,7 +108,8 @@ func metadataFetch() {
 		msg("Keine Workshop-IDs vorhanden.")
 		return
 	}
-	online = true
+	online = false
+	requested = ids
 	metaBusy = true
 	set(h(metaStatusID), "Steam-Daten werden geladen …")
 	go func() {
@@ -98,13 +124,25 @@ func processResults() {
 	select {
 	case r := <-metaResult:
 		metaBusy = false
+		online = len(r.M) > 0
 		for id, m := range r.M {
 			metadata[id] = m
 		}
-		e := saveJSON(filepath.Join(home, "WorkshopCache.json"), metadata)
-		s := fmt.Sprintf("%d Workshop-Titel geladen", len(r.M))
+		cached := 0
+		for _, id := range requested {
+			if _, ok := r.M[id]; !ok && metadata[id].Title != "" {
+				cached++
+			}
+		}
+		var e error
+		if !cacheInvalid {
+			e = saveJSON(filepath.Join(home, "WorkshopCache.json"), metadata)
+		} else {
+			e = fmt.Errorf("Cache beschädigt")
+		}
+		s := fmt.Sprintf("%d neu · %d Cache · %d offen", len(r.M), cached, len(requested)-len(r.M)-cached)
 		if r.E != nil {
-			s += " · Steam nicht vollständig erreichbar"
+			s += " · " + workshopError(r.E)
 		}
 		if e != nil {
 			s += " · Cache nicht speicherbar"
@@ -128,10 +166,15 @@ func processResults() {
 	}
 	for {
 		select {
-		case id := <-previewResults:
+		case result := <-previewResults:
+			id := result.id
 			delete(pending, id)
-			if selectedMod.ID == id {
-				detailsImage, _ = readImage(filepath.Join(home, "WorkshopPreviews", id+".img"))
+			if selectedMod.ID == id && result.path == previewPath(home, id, metadata[id]) {
+				if result.err != nil {
+					status("Vorschau nicht verfügbar")
+					continue
+				}
+				detailsImage, _ = readImage(result.path)
 				invalidate(previewID)
 			}
 		default:
@@ -158,12 +201,15 @@ func showDetails(m Mod) {
 	}
 	set(h(detailID), s)
 	if numeric.MatchString(m.ID) {
-		p := filepath.Join(home, "WorkshopPreviews", m.ID+".img")
+		p := previewPath(home, m.ID, metadata[m.ID])
 		detailsImage, _ = readImage(p)
+		if detailsImage == nil && !online {
+			detailsImage, _ = readImage(filepath.Join(home, "WorkshopPreviews", m.ID+".img"))
+		}
 		w := metadata[m.ID]
 		if detailsImage == nil && online && previewAllowed(w.Preview) && !pending[m.ID] && len(pending) < 4 {
 			pending[m.ID] = true
-			go func(id, raw, p string) { _ = fetchPreview(raw, p); previewResults <- id }(m.ID, w.Preview, p)
+			go func(id, raw, p string) { previewResults <- previewResult{id, p, fetchPreview(raw, p)} }(m.ID, w.Preview, p)
 		}
 	}
 	invalidate(previewID)

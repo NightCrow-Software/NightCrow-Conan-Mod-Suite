@@ -1,0 +1,41 @@
+name: Windows
+on:
+  pull_request:
+    branches: [main, fix/f01-stabilisierung]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      GOTOOLCHAIN: local
+      NC_PUBLIC_WORKSHOP_TEST: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: ./scripts/Test.ps1
+      - run: ./scripts/Build.ps1
+      - name: Prüfsumme und Herkunft
+        run: |
+          $hash = (Get-FileHash build/*.exe).Hash
+          "$hash  NightCrow-Conan-Mod-Manager.exe" | Set-Content build/SHA256SUMS.txt
+          "$env:GITHUB_SHA $env:GITHUB_RUN_ID" | Set-Content build/BUILD.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: NC-CMS-Go-${{ github.sha }}
+          path: build/
+          retention-days: 3
+          if-no-files-found: error

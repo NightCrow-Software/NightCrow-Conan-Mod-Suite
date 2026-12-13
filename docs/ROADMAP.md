@@ -1,6 +1,6 @@
-# Roadmap – Vorschlag, keine Freigabe
+# Roadmap NC-CMS – Ziel 2.0
 
-Alle Phasen einzeln freigeben. Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
+F00 abgenommen. F01 und F02 autorisiert. Vor F03 gemeinsame Abnahme. [Issues F01 bis F08](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues). Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
 
 | ID | Ziel | Priorität | Abhängigkeit | Akzeptanzkriterien |
 |---|---|---|---|---|
