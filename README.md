@@ -35,7 +35,7 @@ In PowerShell vom Projektstamm zuerst die Go-Tests und den Build oben ausführen
 if ($LASTEXITCODE) { throw "Selbsttest fehlgeschlagen" }
 ~~~
 
-Für die manuelle Abnahme NightCrow.ProfileCheck.exe im Ordner build/ProfileCheck öffnen und eine **Testkopie** einer Profiles.json wählen. Der Dialog prüft die Struktur und zeigt die gespeicherte Reihenfolge an. Es gibt keine automatische Spielsuche oder Anwendung. Die Go-Anwendung bleibt die funktionale Referenz. Vor F03 entscheidet die Projektleitung.
+Für die manuelle Abnahme NightCrow.ProfileCheck.exe im Ordner build/ProfileCheck öffnen und eine **Testkopie** einer Profiles.json wählen. Der Dialog prüft die Struktur und zeigt die gespeicherte Reihenfolge an. Es gibt keine automatische Spielsuche oder Anwendung. Die Go-Anwendung bleibt die funktionale Referenz. F01/F02 sind mit 11/11 Punkten praktisch abgenommen.
 
 ## Dokumentation
 
@@ -54,3 +54,8 @@ Für die manuelle Abnahme NightCrow.ProfileCheck.exe im Ordner build/ProfileChec
 - docs/Original-*: Originaldokumentation
 
 Keine produktiven Profile oder Spielmoddateien sind enthalten. Original-ZIPs befinden sich außerhalb des Projektstamms. Keine neue Release-Freigabe.
+
+
+## F03 · NightCrow Conan Mod Suite
+
+[Prüfanleitung und Grenzen](docs/F03-BERICHT.md) für den separaten WPF-Launcher. Nach ./scripts/Compare.ps1 und ./scripts/Publish-Launcher.ps1 den gesamten Ordner build/Launcher verwenden. Mit NightCrow.ConanModSuite.exe --offline ohne Workshop-Netzwerk starten. Der normale Start liest lokale Bibliotheken und fragt öffentliche Workshop-Daten automatisch ab. F04 bleibt gesperrt.

@@ -4,7 +4,7 @@
 - Projektsprache: Deutsch (UI, Anwenderdokumentation, Berichte). Code und technische Bezeichner konsistent zum Bestand.
 - Die Projektleitung entscheidet über Architektur, Budget, praktische Abnahme und Freigabe. Codex entwickelt und testet; ChatGPT unterstützt Planung und Qualitätssicherung.
 - Arbeite autonom innerhalb des freigegebenen Arbeitspakets, niemals über die Phasengrenze hinweg. Keine unnötigen Nachfragen; Annahmen und Blocker transparent dokumentieren.
-- Originalstand 1.2 in Source/; keine komplette Neuentwicklung ohne Architekturentscheidung. Arbeitsziel 2.0. F01 und separater F02-Migrationszweig freigegeben. Vor F03 anhalten.
+- Originalstand 1.2 in Source/; keine komplette Neuentwicklung ohne Architekturentscheidung. Arbeitsziel 2.0. F01 und F02 praktisch abgenommen. F03 mit freigegebenem NightCrow-Branding und Workshop-Hintergrundabruf nur als Launcher-Vorschau. Vor F04 gemeinsame Abnahme abwarten.
 
 ## Unverhandelbare Anforderungen
 - Windows 11 x64, Steam, Conan Exiles Enhanced. Portable Nutzung auf verschiedenen Rechnern und Laufwerken, auch vom USB-Stick in beschreibbarem Ordner. Keine festen Benutzer-/Spielpfade, kein Admin-Zwang, kein Cloud-Zwang oder zusätzliche kostenpflichtige Dienste.

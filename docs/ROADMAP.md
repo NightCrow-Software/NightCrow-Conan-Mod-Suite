@@ -1,13 +1,13 @@
 # Roadmap NC-CMS – Ziel 2.0
 
-F00 abgenommen. F01 und F02 autorisiert. Vor F03 gemeinsame Abnahme. [Issues F01 bis F08](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues). Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
+F00 abgenommen. F01 und F02 praktisch abgenommen (11/11). [F03-Prüfstand](F03-BERICHT.md) vor gemeinsamer Abnahme. F04 gesperrt. [Issues F01 bis F08](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues). Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
 
 | ID | Ziel | Priorität | Abhängigkeit | Akzeptanzkriterien |
 |---|---|---|---|---|
 | F00 | Bestandsaufnahme | High | — | Codeinventar, Baseline-Build/Tests, Risikoanalyse, Datenschutz, Architekturmatrix, Bericht; keine Produktionsänderung |
 | F01 | 1.2 stabilisieren | High | F00 | Workshop-Titel/Preview live geprüft; Fehler-/Offline-Status; alle bisherigen Regressionen; Windows-Abnahme; kein Datenverlust |
 | F02 | Architektur/Tests | High | F01 + Architekturfreigabe | Trennung UI/Kern/Adapter, reproduzierbarer Build, Windows-CI, kompatibles Profilformat, sichere Dateiersetzung |
-| F03 | Launcher UI | High | F02 | [Zwei WPF-Prüfpunkte und Workshop-QS](ZWISCHENABNAHME.md) einschließlich automatischer Hintergrundaktualisierung, Offline-Cache und manuellem Abruf. Neues NightCrow-Branding, dunkles Bronze-Design, Raben-Branding und Icon mit geklärten Rechten, Dashboard, Bibliothek Liste/Kacheln, Profilbilder, skalierbares Layout, Tastatur, Drag-and-drop |
+| F03 | Launcher UI | High | F02 | [Zwei WPF-Prüfpunkte und Workshop-QS](ZWISCHENABNAHME.md) einschließlich automatischer Hintergrundaktualisierung, Offline-Cache und manuellem Abruf. Neues NightCrow-Branding, Schwarz, Silber, Eisblau und Glutrot, Raben-Branding und Icon mit geklärten Rechten, Dashboard, Bibliothek Liste/Kacheln, Profilbilder, skalierbares Layout, Tastatur, Drag-and-drop |
 | F04 | Profilwerkzeuge | High | F02 | Profilvergleich: hinzugefügt/entfernt/verschoben/fehlend; Export/Import; Sammlungsvorschau; keine stillen Änderungen |
 | F05 | Workshop/Server | Medium | F04 | Optionaler automatischer Metadatenrefresh mit Cache; Kollektionen prüfen/importieren, keine Auto-Abos; Serverprofile per bestätigter Liste/Datei; keine erdachte öffentliche Server-API |
 | F06 | Diagnose und Hinweise | Medium | F04 | Read-only Logs mit Datenschutz; Update-Indizien und lokale Versionsprüfung nur bei belastbaren Daten; regelbasierte Abhängigkeiten/Konflikte mit Quelle, Unsicherheit und manueller Bestätigung |

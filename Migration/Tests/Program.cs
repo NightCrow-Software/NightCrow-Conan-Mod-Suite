@@ -89,6 +89,7 @@ try
     Require(File.ReadAllBytes(backup!).SequenceEqual(original) && File.ReadAllBytes(target).Length==0,"Vanilla");
     writer.ReplaceTestList(local,wk,File.ReadAllBytes(backup!));
     Require(File.ReadAllBytes(target).SequenceEqual(original),"Restore");
+    await FeedTests.Run(root.FullName);
     using (var output = new FileStream(Path.Combine(args[0],"roundtrip.json"),FileMode.CreateNew,FileAccess.Write))
         JsonSerializer.Serialize(output,roundtrips);
     Console.WriteLine("Prozessschutz, Abbruch, Backup und Restore bestanden.");
