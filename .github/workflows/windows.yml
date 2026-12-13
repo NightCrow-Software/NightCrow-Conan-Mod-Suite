@@ -1,7 +1,7 @@
 name: Windows
 on:
   pull_request:
-    branches: [main, fix/f01-stabilisierung, feature/f02-wpf-migration, feature/f03-launcher, codex/f04-profile]
+    branches: [main, fix/f01-stabilisierung, feature/f02-wpf-migration, feature/f03-launcher, codex/f04-profile, codex/f05-workshop]
   push:
     branches: [main]
   workflow_dispatch:
@@ -37,9 +37,9 @@ jobs:
           & ./build/ProfileCheck/NightCrow.ProfileCheck.exe --self-test | Out-Null
           if ($LASTEXITCODE -ne 0) { throw 'WPF-Selbsttest fehlgeschlagen' }
       - run: ./scripts/Publish-Launcher.ps1
-      - name: F05 ohne Spielzugriff und Netzwerk prüfen
+      - name: F06 ohne Spielzugriff und Netzwerk prüfen
         run: |
-          & ./build/Launcher-F05/NightCrow.ConanModSuite.exe --self-test | Out-Null
+          & ./build/Launcher-F06/NightCrow.ConanModSuite.exe --self-test | Out-Null
           if ($LASTEXITCODE -ne 0) { throw 'Launcher-Selbsttest fehlgeschlagen' }
       - name: Prüfsumme und Herkunft
         run: |

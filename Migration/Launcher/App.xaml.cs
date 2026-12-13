@@ -53,7 +53,7 @@ public partial class Shell
             frame.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(frame));
-            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F05-" + name + ".png"));
+            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F06-" + name + ".png"));
             encoder.Save(file);
         }
         Render(); Draw("Start", 1280, 790);
@@ -61,6 +61,14 @@ public partial class Shell
         Verify(example);
         Verify(Profiles.Items.Count == 4 && Mods.Items.Count == 5);
         Draw("Klein", 760, 525); Draw("Profil", 1280, 790);
+        var diagnosis = new Diagnosis(draft, new ScanResult([], 0, 0), feed);
+        var examples = Path.Combine(AppContext.BaseDirectory, "Beispiele");
+        Verify(NightCrow.Adapters.Inspection.Rules(Path.Combine(examples, "Regeln-Beispiel.txt"), draft!).Length == 2);
+        Verify(NightCrow.Adapters.Inspection.Log(Path.Combine(examples, "Log-Beispiel.txt"), default).Length == 2);
+        diagnosis.Sample();
+        Verify(diagnosis.Results.Items.Count == 4 && diagnosis.Confirm.IsEnabled && !diagnosis.Dates.IsEnabled);
+        Draw("Diagnose", 950, 680, diagnosis);
+        diagnosis.Close();
         var tools = Tools();
         Verify(tools.Rows.Items.Count == 5);
         Verify(tools.Build(false).Profiles.Single().Mods.SequenceEqual(((ProfileRow)Profiles.Items[1]).Profile.Mods));
