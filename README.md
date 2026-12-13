@@ -1,4 +1,19 @@
-# NightCrow – Conan Mod Manager / Mod Suite
+# NightCrow Conan Mod Suite 2.0.0
+
+Portabler WPF-Launcher für Windows 11 x64 und Conan Exiles. [Startanleitung](docs/START-2.0.md) · [F08-Abnahme](docs/F08-BERICHT.md) · [Testplan](docs/TESTPLAN.md)
+
+Mit PowerShell im Projektstamm den Launcher bauen und prüfen
+
+```powershell
+./scripts/Compare.ps1
+./scripts/Publish-Launcher.ps1
+& ./build/Launcher-2.0.0/NightCrow.ConanModSuite.exe --self-test | Out-Null
+if ($LASTEXITCODE) { throw 'Selbsttest fehlgeschlagen' }
+```
+
+Den gesamten Ausgabeordner separat verwenden. Vor Änderungen eine eigene Sicherung von Profiles.json und modlist.txt aufbewahren. Die Anwendung ist unsigniert. Die Freigabe umfasst einen privaten Entwurf.
+
+## Historische Entwicklungsstände
 
 > [Korrigierte Zwischenabnahme](docs/ZWISCHENABNAHME.md) · 11/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Die Projektleitung bestätigt die Übereinstimmung aller 67 Positionen mit Go. Frühere Statusangaben unten sind historisch.
 
