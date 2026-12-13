@@ -1,0 +1,27 @@
+=== RUN   TestPortable
+--- PASS: TestPortable (0.01s)
+=== RUN   TestBackupAndMissing
+--- PASS: TestBackupAndMissing (0.01s)
+=== RUN   TestRejectInvalid
+--- PASS: TestRejectInvalid (0.00s)
+=== RUN   TestDiscovery
+--- PASS: TestDiscovery (0.00s)
+=== RUN   TestAmbiguous
+--- PASS: TestAmbiguous (0.00s)
+=== RUN   TestWorkshopMetadata
+--- PASS: TestWorkshopMetadata (0.00s)
+=== RUN   TestWorkshopError
+--- PASS: TestWorkshopError (0.00s)
+=== RUN   TestMoveOrder
+--- PASS: TestMoveOrder (0.00s)
+=== RUN   TestProfilePicture
+--- PASS: TestProfilePicture (0.00s)
+=== RUN   TestPreviewURLs
+--- PASS: TestPreviewURLs (0.00s)
+=== RUN   TestSettingsAndIDs
+--- PASS: TestSettingsAndIDs (0.00s)
+PASS
+ok  	command-line-arguments	0.027s
+
+Windows x64 Cross-Build: erfolgreich (Go 1.23.2, Linux; keine GUI-Ausführung).
+/tmp/nightcrow-handoff-check.exe: PE32+ executable for MS Windows 6.01 (GUI), x86-64, 8 sections
