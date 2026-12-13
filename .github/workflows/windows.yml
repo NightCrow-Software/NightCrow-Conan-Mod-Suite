@@ -27,6 +27,15 @@ jobs:
           cache: false
       - run: ./scripts/Test.ps1
       - run: ./scripts/Build.ps1
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.405'
+      - run: ./scripts/Compare.ps1
+      - run: ./scripts/Publish-Check.ps1
+      - name: WPF-Selbsttest ohne Spielzugriff
+        run: |
+          & ./build/ProfileCheck/NightCrow.ProfileCheck.exe --self-test | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'WPF-Selbsttest fehlgeschlagen' }
       - name: Prüfsumme und Herkunft
         run: |
           $hash = (Get-FileHash build/*.exe).Hash
@@ -36,6 +45,9 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: NC-CMS-Go-${{ github.sha }}
-          path: build/
+          path: |
+            build/NightCrow-Conan-Mod-Manager.exe
+            build/SHA256SUMS.txt
+            build/BUILD.txt
           retention-days: 3
           if-no-files-found: error

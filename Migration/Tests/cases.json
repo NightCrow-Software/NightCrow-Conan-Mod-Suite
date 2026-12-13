@@ -1,0 +1,17 @@
+[
+  {"version":1,"profiles":[]},
+  {"version":1,"profiles":[{"name":"Vanilla","mods":[]}]},
+  {"version":1,"profiles":[{"name":"Übung","mods":[{"workshop_id":"123456","pak":"First.pak"},{"pak":"Ö.pak","local":true},{"workshop_id":"123456","pak":"Zwei.pak"}]},{"name":"Leer","mods":[]}]},
+  {"version":1,"profiles":[{"name":"Fehlt","mods":[{"workshop_id":"123456","pak":"old/First.pak"}]}]},
+  {"version":1,"profiles":[{"name":"Doppelt","mods":[{"pak":"A.pak","local":true},{"pak":"a.pak","local":true}]}]},
+  {"version":1,"profiles":[{"name":"Pfad","mods":[{"pak":"../A.pak","local":true}]}]},
+  {"version":1,"profiles":[{"name":"ID","mods":[{"pak":"A.pak","workshop_id":"0"}]}]},
+  {"version":1,"profiles":[{"name":"Leer"}]},
+  {"version":1,"profiles":[{"name":" A ","mods":[]},{"name":"a","mods":[]}]},
+  {"version":1,"profiles":null},
+  {"version":1,"profiles":[],"unbekannt":true},
+  {"version":2,"profiles":[]},
+  {"version":1,"profiles":[{"name":"Reihenfolge","mods":[{"workshop_id":"123456","pak":"First.pak"},{"workshop_id":"987654","pak":"Second.pak"}]}]},
+  {},
+  null
+]

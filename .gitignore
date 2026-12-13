@@ -67,3 +67,9 @@ secrets.*
 *.img
 *.mp4
 .nightcrow-*
+
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
