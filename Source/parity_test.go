@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -65,4 +66,49 @@ func TestParity(t *testing.T) {
 	if _, e = f.Write(b); e != nil {
 		t.Fatal(e)
 	}
+}
+
+func TestReadBack(t *testing.T) {
+	dir := os.Getenv("NC_PARITY_DIR")
+	if dir == "" {
+		t.Skip("Nur über Compare.ps1")
+	}
+	read := func(name string) []json.RawMessage {
+		b, e := os.ReadFile(filepath.Join(dir, name))
+		if e != nil {
+			t.Fatal(e)
+		}
+		var result []json.RawMessage
+		if e = json.Unmarshal(b, &result); e != nil {
+			t.Fatal(e)
+		}
+		return result
+	}
+	input, output := read("cases.json"), read("roundtrip.json")
+	if len(input) != len(output) {
+		t.Fatal("Fallzahl")
+	}
+	r := t.TempDir()
+	n := 0
+	for i, raw := range input {
+		p := filepath.Join(r, "v1.json")
+		put(t, p, raw)
+		original, e := loadStore(p)
+		if e != nil {
+			if string(output[i]) != "null" {
+				t.Fatal("Ungültiges Profil übernommen", i)
+			}
+			continue
+		}
+		put(t, p, output[i])
+		actual, e := loadStore(p)
+		if e != nil || !reflect.DeepEqual(original, actual) {
+			t.Fatal("Rücklesefehler", i, e)
+		}
+		n++
+	}
+	if n == 0 {
+		t.Fatal("Kein gültiges Profil")
+	}
+	t.Logf("%d gültige Stores in Go identisch zurückgelesen", n)
 }

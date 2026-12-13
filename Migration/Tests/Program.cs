@@ -24,15 +24,17 @@ try
     Require(library.Length == 4,"Scan");
     var doc = File.ReadAllBytes(Path.Combine(args[0],"cases.json"));
     var results = new List<string>();
+    var roundtrips = new List<JsonElement>();
     foreach (var entry in JsonDocument.Parse(doc).RootElement.EnumerateArray())
     {
         Imported imported;
         var bytes = Encoding.UTF8.GetBytes(entry.GetRawText());
         try { imported = Portable.Read(bytes); }
         catch (Exception e) when (e is InvalidDataException or JsonException)
-        { results.Add("invalid"); continue; }
+        { results.Add("invalid"); roundtrips.Add(JsonSerializer.SerializeToElement<object?>(null)); continue; }
         Require(imported.Original.Span.SequenceEqual(bytes),"Originalbytes");
         var encoded = Portable.Encode(imported.Data);
+        roundtrips.Add(JsonSerializer.Deserialize<JsonElement>(encoded));
         var round = Portable.Read(encoded).Data;
         Require(Portable.Encode(round).SequenceEqual(encoded),"Profil-Roundtrip");
         if (round.Profiles.Length == 0) { results.Add("empty"); continue; }
@@ -72,6 +74,8 @@ try
     Require(File.ReadAllBytes(backup!).SequenceEqual(original) && File.ReadAllBytes(target).Length==0,"Vanilla");
     writer.ReplaceTestList(local,wk,File.ReadAllBytes(backup!));
     Require(File.ReadAllBytes(target).SequenceEqual(original),"Restore");
+    using (var output = new FileStream(Path.Combine(args[0],"roundtrip.json"),FileMode.CreateNew,FileAccess.Write))
+        JsonSerializer.Serialize(output,roundtrips);
     Console.WriteLine("Prozessschutz, Abbruch, Backup und Restore bestanden.");
     Console.WriteLine($"{results.Count} Go/.NET-Vergleiche bestanden. Scan, Roundtrip, Mehrdeutigkeit und Workshop bestanden.");
 }

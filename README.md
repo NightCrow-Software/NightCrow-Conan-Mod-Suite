@@ -3,10 +3,10 @@
 Entwicklungsbasis: 1.2 Launcher Edition, 13.12.2026. Ziel: Version 2.0 als portabler, deutschsprachiger Gaming-Launcher zur Verwaltung und Auswahl von Modprofilen vor Spielstart.
 
 ## Bestand
-Go, Windows-x64, native Win32-Oberfläche, keine externen Go-Bibliotheken. Originalquellen in Source/; `docs/Original-README-1.2.txt` dokumentiert die vorhandene App. Noch kein neues UI-Framework ausgewählt.
+Go, Windows-x64, native Win32-Oberfläche, keine externen Go-Bibliotheken. Originalquellen in Source/; `docs/Original-README-1.2.txt` dokumentiert die vorhandene App. Die separate WPF-Prüfansicht in Migration/Desktop ist ausschließlich für die F02-Abnahme gedacht. Sie ändert keine Spiel- oder Profildateien. Für die portable Prüfung den vollständigen Ausgabeordner kopieren.
 
 ## Reproduzieren
-Go 1.23.2 wurde für den ursprünglichen Build verwendet. Auf dem Entwicklungsrechner eine geeignete Go-Version vorab prüfen; für spätere Releases unterstützte Version pinnen. Keine Installation durch dieses Paket.
+Go 1.23.2 wurde für den ursprünglichen Build verwendet. Geprüfte Toolchains sind Go 1.27.4 und .NET SDK 10.0.405 für die Migration. Keine Installation durch dieses Paket.
 
 In PowerShell vom Projektstamm:
 ```powershell
@@ -17,12 +17,31 @@ Falls lokale Skriptrichtlinien die Ausführung verhindern, die Befehle aus den S
 
 Alternativ in Source/:
 ```powershell
-go test -count=1 -v core.go workshop.go core_test.go workshop_test.go
-go build -ldflags="-s -w -H=windowsgui" -o ../build/NightCrow-Conan-Mod-Manager.exe core.go workshop.go main_windows.go launcher_windows.go
+go test -count=1 -v core.go workshop.go core_test.go workshop_test.go regression_test.go
+go build -trimpath -buildvcs=false -ldflags="-s -w -H=windowsgui" -o ../build/NightCrow-Conan-Mod-Manager.exe core.go workshop.go main_windows.go launcher_windows.go
 ```
 Für die manuelle Alternative `build` vorher anlegen. Die Skripte starten weder Conan noch die Anwendung.
 
+## F02 prüfen
+
+In PowerShell vom Projektstamm zuerst die Go-Tests und den Build oben ausführen, anschließend:
+
+~~~powershell
+./scripts/Compare.ps1
+./scripts/Publish-Check.ps1
+& ./build/ProfileCheck/NightCrow.ProfileCheck.exe --self-test | Out-Null
+if ($LASTEXITCODE) { throw "Selbsttest fehlgeschlagen" }
+~~~
+
+Für die manuelle Abnahme NightCrow.ProfileCheck.exe im Ordner build/ProfileCheck öffnen und eine **Testkopie** einer Profiles.json wählen. Der Dialog prüft die Struktur und zeigt die gespeicherte Reihenfolge an. Es gibt keine automatische Spielsuche oder Anwendung. Die Go-Anwendung bleibt die funktionale Referenz. Vor F03 entscheidet die Projektleitung.
+
 ## Dokumentation
+
+- [F00-Bestandsaufnahme](docs/F00-BERICHT.md)
+- [F01-Stabilisierung](docs/F01-BERICHT.md)
+- [F02-Architektur](docs/F02-ARCHITEKTUR.md)
+- [Integrationsbericht](docs/INTEGRATION.md)
+
 - AGENTS.md: dauerhafte Regeln
 - CODEX-STARTAUFTRAG.txt: erster Auftrag F00
 - docs/ARCHITEKTUR.md: Inventar und Entscheidungspunkte

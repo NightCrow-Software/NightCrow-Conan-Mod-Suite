@@ -4,7 +4,7 @@ namespace NightCrow.Domain;
 
 public sealed record Mod(string Pak, string WorkshopId = "", bool Local = false)
 {
-    public string Key => WorkshopId + "|" + Pak.Replace('\\', '/');
+    internal string Key => WorkshopId + "|" + Pak.Replace('\\', '/');
     public static bool IsId(string? id) =>
         ulong.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var value)
         && value > 0 && value.ToString(CultureInfo.InvariantCulture) == id;
