@@ -1,6 +1,6 @@
 # Roadmap NC-CMS – Ziel 2.0
 
-F00 abgenommen. F01 und F02 praktisch abgenommen (11/11). [F03](F03-BERICHT.md) praktisch bestanden, Windows-CI erfolgreich. [F04](F04-BERICHT.md) freigegeben und Windows-CI bestanden. [F05](F05-BERICHT.md) zur Abnahme. Vor F06 anhalten. [Issues F01 bis F08](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues). Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
+F00 abgenommen. F01 und F02 praktisch abgenommen (11/11). [F03](F03-BERICHT.md) praktisch bestanden, Windows-CI erfolgreich. [F04](F04-BERICHT.md) freigegeben und Windows-CI bestanden. [F05](F05-BERICHT.md) freigegeben und Windows-CI bestanden. [F06](F06-BERICHT.md) freigegeben und Windows-CI bestanden. [F07](F07-BERICHT.md) in Prüfung. Vor F08 anhalten. [Issues F01 bis F08](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues). Versionsnamen sind Arbeitsziele, keine bereits veröffentlichten Releases.
 
 | ID | Ziel | Priorität | Abhängigkeit | Akzeptanzkriterien |
 |---|---|---|---|---|

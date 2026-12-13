@@ -74,7 +74,7 @@ public partial class Shell : Window
         Closed += (_, _) => { closed = true; job.Cancel(); http.Dispose(); };
     }
 
-    private bool Discard() => !Dirty || MessageBox.Show(this, "Die Reihenfolge wurde nur in der Vorschau geändert. Entwurf verwerfen?",
+    private bool Discard() => !Dirty || MessageBox.Show(this, "Der Profilentwurf wurde nicht in der Profilablage gespeichert. Entwurf verwerfen?",
         "NightCrow", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
 
     private void Resize(object sender, SizeChangedEventArgs e)
@@ -164,6 +164,26 @@ public partial class Shell : Window
     {
         if (!loading && Discard()) await LoadProfiles(Sample, true);
     }
+    private bool portableStore;
+    private static byte[] NameDigest(Profile p) => System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(p.Name));
+    private int InitialSelection(ProfileRow[] rows)
+    {
+        if (rows.Length == 0) return -1;
+        if (!portableStore) return 0;
+        try
+        {
+            var path = files.Location("last-profile.bin");
+            if (File.Exists(path))
+            {
+                var digest = PortableFiles.Read(path, 32);
+                int i = Array.FindIndex(rows, r => NameDigest(r.Profile).SequenceEqual(digest));
+                if (i >= 0) return i;
+            }
+        }
+        catch (Exception ex) when (Feed.IsFileError(ex)) { }
+        return 0;
+    }
+
     private async Task LoadProfiles(string path, bool sample, bool starting = false)
     {
         loading = true;
@@ -177,11 +197,12 @@ public partial class Shell : Window
             editing = true;
             var rows = imported.Data.Profiles.Select(p => new ProfileRow(p, ReadCover(p.Name))).ToArray();
             Profiles.ItemsSource = rows;
-            Profiles.SelectedIndex = rows.Length > 0 ? 0 : -1;
+            portableStore = !testing && !example && Match.Equals(Path.GetFullPath(path), Path.Combine(AppContext.BaseDirectory, "Profiles.json"));
+            Profiles.SelectedIndex = InitialSelection(rows);
             editing = false;
             EmptyProfile.Text = rows.Length == 0 ? "Keine Profile enthalten" : "";
             EmptyProfile.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-            original = draft = rows.FirstOrDefault()?.Profile;
+            original = draft = (Profiles.SelectedItem as ProfileRow)?.Profile;
             thumbs.Clear(); pictureNotes.Clear(); syncNote = cacheNote = "";
             Go(0); if (!starting) Schedule();
         }
@@ -201,6 +222,11 @@ public partial class Shell : Window
             editing = false; return;
         }
         original = draft = row.Profile;
+        if (portableStore)
+        {
+            try { files.Save("last-profile.bin", NameDigest(row.Profile)); }
+            catch (Exception ex) when (Feed.IsFileError(ex)) { cacheNote = "Letzte Auswahl nicht gespeichert"; }
+        }
         filter = 0; Query.Clear(); Render(); Schedule();
     }
 
@@ -241,7 +267,7 @@ public partial class Shell : Window
         catch (Exception ex) when (Feed.IsFileError(ex)) { Status.Text = "Bild nicht verwendbar. PNG/JPEG bis 12 MiB und 20 MP, Schreibrechte prüfen."; }
         finally { editing = false; }
     }
-    private async void ScanClicked(object sender, RoutedEventArgs e) { manual = null; await Scan(); }
+    private async void ScanClicked(object sender, RoutedEventArgs e) { manual = null; chosenGame = null; extraWorkshops.Clear(); await Scan(); }
     private async void Browse(object sender, RoutedEventArgs e)
     {
         if (scanning) return;
