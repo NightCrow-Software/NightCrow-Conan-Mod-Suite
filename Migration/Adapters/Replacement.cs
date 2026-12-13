@@ -3,7 +3,7 @@ namespace NightCrow.Adapters;
 public enum GameState { Unknown, Running, Stopped }
 public interface IGameProbe { GameState Check(); }
 
-// F02: Nur an synthetische Tests angebunden. Kein Einstiegspunkt in der WPF-Oberfläche.
+// Schreibschutz unmittelbar vor dem Austausch erneut prüfen.
 public sealed class Replacement(IGameProbe game)
 {
     private void RequireStopped()
@@ -27,7 +27,7 @@ public sealed class Replacement(IGameProbe game)
         output.Flush(true);
     }
 
-    public string? ReplaceTestList(string modsFolder, string backupFolder, byte[] content)
+    internal string? ReplaceList(string modsFolder, string backupFolder, byte[] content, Action recheck)
     {
         VerifyPath(modsFolder);
         VerifyPath(backupFolder);
@@ -42,7 +42,7 @@ public sealed class Replacement(IGameProbe game)
         {
             if ((File.GetAttributes(target) & FileAttributes.ReparsePoint) != 0)
                 throw new InvalidDataException("Verknüpfte Datei.");
-            old = File.ReadAllBytes(target);
+            old = PortableFiles.Read(target, 4 * 1024 * 1024);
         }
         catch (FileNotFoundException) { }
         if (old != null)
@@ -52,21 +52,23 @@ public sealed class Replacement(IGameProbe game)
             if (!File.ReadAllBytes(backup).SequenceEqual(old)) throw new IOException("Backup fehlerhaft.");
         }
         var tmp = Path.Combine(modsFolder, $".nightcrow-{id}");
-        using (var output = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-        {
-            output.Write(content);
-            output.Flush(true);
-        }
+        var output = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
         try
         {
+            using (output)
+            {
+                output.Write(content);
+                output.Flush(true);
+            }
             VerifyPath(modsFolder);
+            recheck();
             RequireStopped();
-            if (old == null) File.Move(tmp,target,false);
+            if (old == null) File.Move(tmp, target, false);
             else
             {
                 if ((File.GetAttributes(target) & FileAttributes.ReparsePoint) != 0 ||
-                    !File.ReadAllBytes(target).SequenceEqual(old)) throw new IOException("Extern geändert.");
-                File.Replace(tmp,target,null);
+                    !PortableFiles.Read(target, 4 * 1024 * 1024).SequenceEqual(old)) throw new IOException("Extern geändert.");
+                File.Replace(tmp, target, null);
             }
             return backup;
         }

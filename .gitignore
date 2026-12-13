@@ -73,3 +73,8 @@ secrets.*
 **/obj/
 *.user
 *.suo
+
+# Freigegebene Markenassets und private Launcher-Daten
+!Migration/Launcher/Art/NightCrow-*.png
+**/NightCrowData/
+**/NightCrowData-*/
