@@ -59,7 +59,7 @@ public partial class Shell
             frame.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(frame));
-            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F07-" + name + ".png"));
+            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "NC-CMS-2.0.0-" + name + ".png"));
             encoder.Save(file);
         }
         Render(); Draw("Start", 1280, 790);
