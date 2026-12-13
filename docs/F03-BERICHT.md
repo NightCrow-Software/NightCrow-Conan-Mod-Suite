@@ -6,9 +6,11 @@ Den gesamten Ordner in ein eigenes beschreibbares Verzeichnis entpacken. NightCr
 
     .\NightCrow.ConanModSuite.exe --offline
 
-F01/F02 sind mit 11/11 praktisch abgenommen. Der Go-Abruf lieferte 74 Einträge bei 0 offenen IDs. Das war die Referenzprüfung. Die F03-Abnahme ist offen. Vor F04 anhalten.
+F01/F02 sind mit 11/11 praktisch abgenommen. Der Go-Abruf lieferte 74 Einträge bei 0 offenen IDs. Das war die Referenzprüfung. Die Projektleitung hat die praktische F03-Zwischenabnahme für den Prüfbuild `1f3d778` am 13.12.2026 als bestanden bestätigt. Die Bestätigung gilt für die Gesamtprüfung. Für einzelne Varianten wie USB und DPI-Stufen liegen keine separaten Ergebnisse vor. Push, Entwurfs-PR und Windows-CI stehen aus. Vor F04 anhalten.
 
-## Praktische Abnahme durch die Projektleitung
+## Prüfanleitung für Wiederholungen
+
+Die Kästchen sind eine leere Vorlage für erneute Tests.
 
 - [ ] Start, Rabenemblem, Wortmarke, Banner und Symbol prüfen. Bei 100, 125, 150 und 200 % Skalierung Fenster ändern, Tab-Navigation und Tastaturfokus testen. Die Detailspalte entfällt bei wenig Platz. F2 oder Doppelklick öffnet die Details.
 - [ ] Testprofile laden. Erwartet werden 5, 5, 0 und 74 Einträge. Die ersten zwei Reihenfolgen sind gegenläufig. Testprofile nutzen keine Workshop-Aktualisierung. Liste und Kacheln wechseln, mit Strg+F nach Teil_74 suchen. Zum Verlassen eine Profilkopie öffnen oder neu starten.
