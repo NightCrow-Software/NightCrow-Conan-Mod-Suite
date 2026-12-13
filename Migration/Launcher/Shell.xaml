@@ -1,6 +1,6 @@
 <Window x:Class="NightCrow.Launcher.Shell"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="NightCrow  ·  Conan Mod Suite   /   2.0 F04" Icon="Art/NightCrow.ico"
+ Title="NightCrow  ·  Conan Mod Suite   /   2.0 F05" Icon="Art/NightCrow.ico"
  Width="1340" Height="860" MinWidth="720" MinHeight="510" WindowStartupLocation="CenterScreen"
  Background="#090F16" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="14"
  TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" PreviewKeyDown="KeyPressed" SizeChanged="Resize">
@@ -82,7 +82,7 @@
      <Button x:Name="Demo" Click="Examples" Content="Testprofile laden" Margin="0,6,0,0"/>
     </StackPanel>
     <DockPanel Grid.Row="5" Margin="5,14,4,0">
-     <TextBlock Text="F04" Foreground="{StaticResource Ice}" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="12"/>
+     <TextBlock Text="F05" Foreground="{StaticResource Ice}" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="12"/>
      <TextBlock Text="2.0    /    PORTABLE" Style="{StaticResource Label}"/>
     </DockPanel>
    </Grid>
@@ -91,6 +91,7 @@
    <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="42"/></Grid.RowDefinitions>
    <DockPanel>
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <Button x:Name="AutoMode" Content="Auto" Click="ToggleAuto" ToolTip="Automatische Aktualisierung ein- oder ausschalten" Margin="0,0,6,0"/>
      <Button x:Name="Online" Content="Online" Click="ToggleOffline" ToolTip="Offline-Modus umschalten" Margin="0,0,6,0"/>
      <Button x:Name="Refresh" Click="RefreshClicked" ToolTip="Workshop-Daten aktualisieren  ·  F5">
       <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72C;" Style="{StaticResource Symbol}"/><TextBlock x:Name="RefreshLabel" Text="Workshop aktualisieren"/></StackPanel>

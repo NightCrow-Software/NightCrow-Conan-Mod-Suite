@@ -64,3 +64,8 @@ Keine produktiven Profile oder Spielmoddateien sind enthalten. Original-ZIPs bef
 ## F04 · Profilwerkzeuge
 
 [Prüfanleitung](docs/F04-BERICHT.md) für Profilvergleich, Importvorschau, lokale Workshop-ID-Liste, Export und Originalkopie. Der aktuelle Launcher-Build liegt nach ./scripts/Publish-Launcher.ps1 unter build/Launcher-F04. Der F03-Abschnitt beschreibt den vorherigen Stand.
+
+
+## F05 · Workshop und Server
+
+[Abnahmeanleitung](docs/F05-BERICHT.md) für den aktuellen Launcher in build/Launcher-F05. Unter Profilwerkzeuge → Workshop / Server eine öffentliche Kollektion oder eine bestätigte Serverliste prüfen. Nur eindeutig zugeordnete Einträge lassen sich als Profil B bestätigen. Die Abschnitte F03 und F04 beschreiben frühere Prüfstände.

@@ -16,6 +16,7 @@
    <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
   </Grid.RowDefinitions>
   <DockPanel>
+   <Button DockPanel.Dock="Right" Content="Workshop / Server" Click="OpenServer" Margin="8,0,0,0"/>
    <Button DockPanel.Dock="Right" Content="JSON importieren …" Click="ImportFile"/>
    <Button x:Name="Backup" DockPanel.Dock="Right" Content="Original sichern …" Click="SaveOriginal" Margin="0,0,8,0" ToolTip="Bytegenaue Kopie der beim Öffnen gelesenen Profilablage"/>
    <Image Source="Art/NightCrow-Emblem.png" Width="44" Margin="0,0,12,0"/>

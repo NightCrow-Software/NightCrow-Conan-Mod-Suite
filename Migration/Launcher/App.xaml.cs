@@ -53,7 +53,7 @@ public partial class Shell
             frame.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(frame));
-            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F04-" + name + ".png"));
+            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F05-" + name + ".png"));
             encoder.Save(file);
         }
         Render(); Draw("Start", 1280, 790);
@@ -68,10 +68,20 @@ public partial class Shell
         tools.NewName.Text = "Kopie";
         Verify(tools.Build(true).Profiles.Length == 5);
         Verify(tools.Backup.IsEnabled);
-        tools.Close();
-        var emptyTools=new ToolsWindow([],null,null,default,new ScanResult([],0,0));
+
+        var emptyTools = new ToolsWindow([], null, null, default, new ScanResult([], 0, 0));
         Verify(!emptyTools.Actions.IsEnabled && !emptyTools.Backup.IsEnabled);
         emptyTools.Close();
+        var server = tools.ServerDialog();
+        server.ValidateList();
+        Verify(server.Apply.IsEnabled && !server.Fetch.IsEnabled);
+        Draw("Server", 940, 600, server);
+        server.Input.Text = "900002";
+        Verify(!server.Apply.IsEnabled);
+        server.ValidateList();
+        Verify(!server.Apply.IsEnabled);
+        server.Close();
+        tools.Close();
         var order = draft!.Mods.ToArray();
         Go(2); Reorder(0, 4); Verify(Dirty && draft.Mods[4] == order[0]);
         Reorder(4, 0); Verify(!Dirty && order.SequenceEqual(draft.Mods));

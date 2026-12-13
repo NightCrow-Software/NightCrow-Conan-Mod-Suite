@@ -102,7 +102,7 @@ public sealed class Feed(PortableFiles files, HttpClient http)
         HttpStatusCode.ServiceUnavailable => "503 · Steam nicht verfügbar",
         _ => "HTTP " + (int)code
     };
-    private static async Task<byte[]> Limited(HttpResponseMessage response, int max, CancellationToken cancel)
+    internal static async Task<byte[]> Limited(HttpResponseMessage response, int max, CancellationToken cancel)
     {
         if (response.Content.Headers.ContentLength > max) throw new InvalidDataException("Größenlimit überschritten");
         using var input = await response.Content.ReadAsStreamAsync(cancel);

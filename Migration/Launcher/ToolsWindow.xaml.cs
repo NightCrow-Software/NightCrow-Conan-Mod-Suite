@@ -10,7 +10,7 @@ public partial class Shell
 {
     private ReadOnlyMemory<byte> initialBytes;
     private ToolsWindow Tools() => new(Profiles.Items.Cast<ProfileRow>().Select(x => x.Profile).ToArray(),
-        original, draft, initialBytes, example ? new ScanResult([], 0, 0) : scan);
+        original, draft, initialBytes, example ? new ScanResult([], 0, 0) : scan, !offline && !example && !testing, example);
     private void OpenTools(object sender, RoutedEventArgs e)
     {
         if (loading) return;
@@ -27,7 +27,7 @@ public partial class ToolsWindow : Window
     private readonly ScanResult scan;
     private bool Complete => scan.Roots > 0 && scan.Errors == 0;
     private static readonly Profile Empty = new("Leer", []);
-    internal ToolsWindow(Profile[] profiles, Profile? selected, Profile? draft, ReadOnlyMemory<byte> bytes, ScanResult library)
+    internal ToolsWindow(Profile[] profiles, Profile? selected, Profile? draft, ReadOnlyMemory<byte> bytes, ScanResult library, bool allowOnline = false, bool example = false)
     {
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
@@ -35,6 +35,8 @@ public partial class ToolsWindow : Window
         initialBytes = bytes;
         Backup.IsEnabled = !bytes.IsEmpty;
         scan = library;
+        online = allowOnline;
+        demo = example;
         originals = profiles;
         LeftProfile.ItemsSource = profiles.Length > 0 ? profiles : new[] { Empty };
         LeftProfile.SelectedItem = selected ?? Empty;
@@ -44,6 +46,30 @@ public partial class ToolsWindow : Window
         RightProfile.SelectedItem = selected != draft ? draft : candidates.FirstOrDefault(x => x != selected) ?? selected;
         Compare();
     }
+    private readonly bool online, demo;
+    internal ServerWindow ServerDialog()
+    {
+        if (!demo || originals.Length == 0) return new ServerWindow(scan, online);
+        var sample = originals[0].Mods.Select(m => new Installed(m, m.Pak)).ToArray();
+        var dialog = new ServerWindow(new ScanResult(sample, 1, 0), false);
+        dialog.Title = "NightCrow · Simulierter Bestand aus Testprofil 01";
+        dialog.ProfileName.Text = "Testserver";
+        dialog.Input.Text = "900001\r\n900002|Ziel/Zitadelle.pak\r\nlokal|Lokal/Ödland.pak\r\n900002|Ergänzung/Zitadelle.pak\r\n900003";
+        dialog.ValidateList();
+        return dialog;
+    }
+    private void OpenServer(object sender, RoutedEventArgs e)
+    {
+        var window = ServerDialog();
+        window.Owner = this;
+        if (window.ShowDialog() != true || window.Result is not Profile profile) return;
+        RightProfile.ItemsSource = new[] { profile };
+        RightProfile.SelectedIndex = 0;
+        Target.Text = "B   /   BESTÄTIGTE SERVERLISTE";
+        Compare();
+        Note.Text = "Vorschau übernommen. Erst der Export erstellt eine neue Datei.";
+    }
+
     private void RefreshView(object sender, RoutedEventArgs e)
     {
         if (RightProfile?.SelectedItem is Profile p)
