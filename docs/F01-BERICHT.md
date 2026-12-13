@@ -1,5 +1,7 @@
 # NC-CMS F01 · Stabilisierung der 1.2-Referenz
 
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 11/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Die Projektleitung bestätigt die Übereinstimmung aller 67 Positionen mit Go. Frühere Statusangaben unten sind historisch.
+
 Stand 13.12.2026 · [Issue #1](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues/1) · praktische Abnahme offen
 
 Die 20 Dateien des initialen Imports wurden gegen das lokale SHA256-Verzeichnis geprüft. Die 19 ursprünglichen Übergabedateien, das F00-Protokoll und die vier dokumentierten Anpassungen bilden die Basis fc1e163. Der initiale Diff-Check meldete drei CRLF-Zeilen in zwei Textdateien. In diesem Zweig sind sie auf LF normalisiert. Das bisherige Verzeichnis und seine Codex-Referenzen bleiben separat.

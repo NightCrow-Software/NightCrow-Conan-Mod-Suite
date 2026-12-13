@@ -1,5 +1,7 @@
 # Historische Abnahme – Stand 13.12.2026
 
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 11/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Die Projektleitung bestätigt die Übereinstimmung aller 67 Positionen mit Go. Frühere Statusangaben unten sind historisch.
+
 ## 1.0 – vom Anwender bestätigt (11/11)
 - [x] Anwendung startet fehlerfrei
 - [x] Conan wird automatisch gefunden

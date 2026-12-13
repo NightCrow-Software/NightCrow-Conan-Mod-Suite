@@ -1,0 +1,211 @@
+<Window x:Class="NightCrow.Launcher.Shell"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NightCrow  ·  Conan Mod Suite   /   2.0 F07" Icon="Art/NightCrow.ico"
+ Width="1340" Height="860" MinWidth="720" MinHeight="510" WindowStartupLocation="CenterScreen"
+ Background="#090F16" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="14"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" PreviewKeyDown="KeyPressed" SizeChanged="Resize">
+ <Window.Resources>
+  <DataTemplate x:Key="ProfileTemplate">
+   <Grid Margin="7,6">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Image Source="{Binding Cover}" Width="29" Height="29" HorizontalAlignment="Left" Stretch="Uniform"/>
+    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" ToolTip="{Binding Name}" Margin="0,0,6,0"/>
+    <TextBlock Grid.Column="2" Text="{Binding Count}" Style="{StaticResource Sub}"/>
+   </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="RowTemplate">
+   <Grid Height="59" Margin="9,0" ToolTip="{Binding Description}">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="37"/><ColumnDefinition Width="61"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="{Binding Position}" FontFamily="Consolas" Foreground="{StaticResource Ice}" FontSize="13"/>
+    <Border Grid.Column="1" Height="42" Width="48" HorizontalAlignment="Left" Background="#080F16" CornerRadius="4">
+     <Image Source="{Binding Thumb}" Stretch="Uniform"/>
+    </Border>
+    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,9,0">
+     <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+     <TextBlock Text="{Binding Caption}" Style="{StaticResource Sub}" Margin="0,3,0,0"/>
+    </StackPanel>
+    <TextBlock Grid.Column="3" Text="{Binding State}" Foreground="{Binding Tone}" FontSize="12" Margin="0,0,5,0"/>
+   </Grid>
+  </DataTemplate>
+  <DataTemplate x:Key="TileTemplate">
+   <Border Width="186" Padding="8" Margin="3" CornerRadius="6" Background="#09131D" ToolTip="{Binding Description}">
+    <StackPanel>
+     <Grid Height="94" Background="#070D12">
+      <Image Source="{Binding Thumb}" Stretch="Uniform"/>
+      <Border VerticalAlignment="Top" HorizontalAlignment="Left" Background="#EB0C1C29" CornerRadius="4" Padding="6,3">
+       <TextBlock Text="{Binding Position}" Foreground="{StaticResource Ice}" FontFamily="Consolas" FontSize="12"/>
+      </Border>
+     </Grid>
+     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="1,8,1,2"/>
+     <TextBlock Text="{Binding Caption}" Style="{StaticResource Sub}" Margin="1,0,1,5"/>
+     <TextBlock Text="{Binding State}" Foreground="{Binding Tone}" FontSize="12"/>
+    </StackPanel>
+   </Border>
+  </DataTemplate>
+  <ItemsPanelTemplate x:Key="Tiles"><WrapPanel/></ItemsPanelTemplate>
+  <ItemsPanelTemplate x:Key="Rows"><VirtualizingStackPanel/></ItemsPanelTemplate>
+ </Window.Resources>
+ <Grid Background="#090F16">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="Side" Width="224"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="#080E14" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+   <Grid Margin="14,12,14,15">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/>
+     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel>
+     <Image Source="Art/NightCrow-Schriftzug.png" Height="54" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="CONAN  MOD  SUITE" Foreground="{StaticResource Dim}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,16" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Grid.Row="1">
+     <Button x:Name="Home" Style="{StaticResource Nav}" Click="Navigate" ToolTip="Alt+1">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE80F;"/><TextBlock Text="Übersicht"/></StackPanel>
+     </Button>
+     <Button x:Name="LibraryTab" Style="{StaticResource Nav}" Click="Navigate" ToolTip="Alt+2">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE8F1;"/><TextBlock Text="Modbibliothek"/></StackPanel>
+     </Button>
+     <Button x:Name="OrderTab" Style="{StaticResource Nav}" Click="Navigate" ToolTip="Alt+3">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE8CB;"/><TextBlock Text="Ladereihenfolge"/></StackPanel>
+     </Button>
+    </StackPanel>
+    <DockPanel Grid.Row="2" Margin="7,18,3,8">
+     <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Content="&#xE8B7;" ToolTip="Profiles.json öffnen  ·  Strg+O" AutomationProperties.Name="Profil öffnen" Click="OpenProfile"/>
+     <TextBlock Text="SERVERPROFILE" Style="{StaticResource Label}"/>
+    </DockPanel>
+    <Grid Grid.Row="3">
+     <ListBox x:Name="Profiles" ItemTemplate="{StaticResource ProfileTemplate}" SelectionChanged="ChangeProfile" AutomationProperties.Name="Serverprofile"/>
+     <TextBlock x:Name="EmptyProfile" Text="Kein Profil geöffnet" TextWrapping="Wrap" Margin="7,5" VerticalAlignment="Top" Style="{StaticResource Sub}"/>
+    </Grid>
+    <StackPanel Grid.Row="4">
+     <Button Content="Profilwerkzeuge" Click="OpenTools" Margin="0,6,0,0"/>
+     <Button x:Name="CoverButton" Content="Profilbild ändern" Click="Picture" ToolTip="PNG oder JPEG wählen. Mit Umschalt+Klick zurücksetzen." Margin="0,6,0,0"/>
+     <Button x:Name="Demo" Click="Examples" Content="Testprofile laden" Margin="0,6,0,0"/>
+    </StackPanel>
+    <DockPanel Grid.Row="5" Margin="5,14,4,0">
+     <TextBlock Text="F07" Foreground="{StaticResource Ice}" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="12"/>
+     <TextBlock Text="2.0    /    PORTABLE" Style="{StaticResource Label}"/>
+    </DockPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Column="1" Margin="22,0">
+   <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="42"/></Grid.RowDefinitions>
+   <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <Button x:Name="AutoMode" Content="Auto" Click="ToggleAuto" ToolTip="Automatische Aktualisierung ein- oder ausschalten" Margin="0,0,6,0"/>
+     <Button x:Name="Online" Content="Online" Click="ToggleOffline" ToolTip="Offline-Modus umschalten" Margin="0,0,6,0"/>
+     <Button x:Name="Refresh" Click="RefreshClicked" ToolTip="Workshop-Daten aktualisieren  ·  F5">
+      <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72C;" Style="{StaticResource Symbol}"/><TextBlock x:Name="RefreshLabel" Text="Workshop aktualisieren"/></StackPanel>
+     </Button>
+    </StackPanel>
+    <TextBlock x:Name="Heading" Text="Übersicht" FontSize="23" FontWeight="SemiBold"/>
+   </DockPanel>
+   <Border x:Name="Hero" Style="{StaticResource Box}" Grid.Row="1" Height="196" Margin="0,0,0,14" Background="#0C1823" ClipToBounds="True">
+    <Grid>
+     <Image x:Name="Banner" Source="Art/NightCrow-Banner.png" HorizontalAlignment="Right" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+      <Image.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+       <GradientStop Color="Transparent" Offset="0"/><GradientStop Color="White" Offset=".18"/>
+      </LinearGradientBrush></Image.OpacityMask>
+     </Image>
+     <Border x:Name="Fade"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#112333" Offset="0"/><GradientStop Color="#0E1A26" Offset=".45"/><GradientStop Color="#000B141D" Offset=".72"/>
+     </LinearGradientBrush></Border.Background></Border>
+     <StackPanel VerticalAlignment="Center" Margin="24,0,0,0" HorizontalAlignment="Left" x:Name="HeroText">
+      <StackPanel Orientation="Horizontal">
+       <Polygon Fill="{StaticResource Ember}" Points="0,5 5,0 10,5 5,10" VerticalAlignment="Center" Margin="0,0,8,0"/>
+       <TextBlock x:Name="Kicker" Text="CONAN EXILES   /   ENHANCED" Style="{StaticResource Label}" Foreground="{StaticResource Ice}"/>
+      </StackPanel>
+      <TextBlock x:Name="HeroName" Text="Conan Mod Suite" FontSize="31" FontWeight="SemiBold" Margin="0,4,0,3"/>
+      <TextBlock x:Name="HeroNote" Text="Öffne dein Serverprofil oder erkunde die Testprofile." Style="{StaticResource Sub}" FontSize="13"/>
+      <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+       <Button Style="{StaticResource Primary}" Click="OpenProfile" Padding="16,8"><TextBlock Foreground="#06141E" Text="Profil öffnen …"/></Button>
+       <Button Margin="8,0,0,0" Content="Mods suchen" Click="ScanClicked" ToolTip="Lokale Steam-Bibliotheken erneut lesen"/>
+      </StackPanel>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <UniformGrid Grid.Row="2" Rows="1" Columns="3" Margin="0,0,0,14" x:Name="Metrics">
+    <Border Style="{StaticResource Box}" Margin="0,0,6,0" Padding="15,9"><DockPanel>
+      <TextBlock x:Name="InstalledCount" DockPanel.Dock="Right" Style="{StaticResource Title}" Foreground="{StaticResource Ice}"/>
+      <TextBlock Style="{StaticResource Label}" Text="INSTALLIERT"/>
+    </DockPanel></Border>
+    <Border Style="{StaticResource Box}" Margin="6,0" Padding="15,9"><DockPanel>
+      <TextBlock x:Name="ActiveCount" DockPanel.Dock="Right" Style="{StaticResource Title}"/>
+      <TextBlock Style="{StaticResource Label}" Text="IM PROFIL"/>
+    </DockPanel></Border>
+    <Border Style="{StaticResource Box}" Margin="6,0,0,0" Padding="15,9"><DockPanel>
+      <TextBlock x:Name="MissingCount" DockPanel.Dock="Right" Style="{StaticResource Title}"/>
+      <TextBlock Style="{StaticResource Label}" Text="ZU PRÜFEN"/>
+    </DockPanel></Border>
+   </UniformGrid>
+   <Grid Grid.Row="3">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Box}" Padding="12,10,12,8">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="2,0,2,9">
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button x:Name="ListMode" Style="{StaticResource Tool}" Content="&#xE8FD;" Click="ViewMode" ToolTip="Liste" AutomationProperties.Name="Liste"/>
+        <Button x:Name="TileMode" Style="{StaticResource Tool}" Content="&#xF0E2;" Click="ViewMode" ToolTip="Kacheln" AutomationProperties.Name="Kacheln"/>
+        <Button x:Name="Folder" Style="{StaticResource Tool}" Content="&#xE8B7;" Click="Browse" ToolTip="Workshop-Ordner 440900 oder lokalen Mods-Ordner lesen" AutomationProperties.Name="Modordner lesen"/>
+       </StackPanel>
+       <TextBlock x:Name="ListHeading" Text="Modbibliothek" Style="{StaticResource Title}"/>
+      </DockPanel>
+      <DockPanel x:Name="SearchStrip" Grid.Row="1" Margin="2,0,2,8">
+       <Button DockPanel.Dock="Right" x:Name="Filter" Content="Alle" MinWidth="84" Click="FilterClicked" Margin="8,0,0,0" ToolTip="Alle, im Profil, inaktiv oder zu prüfen"/>
+       <Border Style="{StaticResource Box}" CornerRadius="6" Background="#09121C" Padding="10,0">
+        <DockPanel>
+         <TextBlock Text="&#xE721;" Style="{StaticResource Symbol}"/>
+         <Grid><TextBlock x:Name="Hint" Text="Titel, PAK oder ID suchen" Style="{StaticResource Sub}" IsHitTestVisible="False"/>
+          <TextBox x:Name="Query" Background="Transparent" BorderThickness="0" Foreground="White" CaretBrush="White"
+           VerticalContentAlignment="Center" TextChanged="Search" FontSize="13" AutomationProperties.Name="Mods suchen"/>
+         </Grid>
+        </DockPanel>
+       </Border>
+      </DockPanel>
+      <Grid Grid.Row="2">
+       <ListBox x:Name="Mods" MouseDoubleClick="Inspect" AutomationProperties.HelpText="Details mit F2" SelectionChanged="Details" ItemTemplate="{StaticResource RowTemplate}" AllowDrop="True"
+        PreviewMouseLeftButtonDown="BeginDrag" PreviewMouseMove="DragItem" DragOver="OverItem" Drop="DropItem"
+        AutomationProperties.Name="Mods"/>
+       <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="EmptyText" Text="Keine Mods" Style="{StaticResource Sub}" FontSize="14" TextWrapping="Wrap" TextAlignment="Center"/>
+        <Button x:Name="EmptyAction" Content="Testprofile laden" Click="Examples" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+       </StackPanel>
+      </Grid>
+      <DockPanel Grid.Row="3" Margin="0,8,0,2">
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="Up" Style="{StaticResource Tool}" Content="&#xE74A;" Click="Move" ToolTip="Nach oben · Alt+↑" AutomationProperties.Name="Nach oben"/>
+        <Button x:Name="Down" Style="{StaticResource Tool}" Content="&#xE74B;" Click="Move" ToolTip="Nach unten · Alt+↓" AutomationProperties.Name="Nach unten"/>
+        <Button x:Name="Reset" Style="{StaticResource Tool}" Content="&#xE7A7;" Click="Restore" ToolTip="Originalreihenfolge wiederherstellen" AutomationProperties.Name="Zurücksetzen"/>
+        <Button x:Name="Change" Margin="6,0,0,0" Content="Hinzufügen" Click="Edit" ToolTip="Nur im Entwurf · Eingabe"/>
+       </StackPanel>
+       <TextBlock x:Name="ListNote" Style="{StaticResource Sub}" Margin="3,0"/>
+      </DockPanel>
+     </Grid>
+    </Border>
+    <Border Grid.Column="1" x:Name="DetailPanel" Width="279" Margin="14,0,0,0" Padding="16" Style="{StaticResource Box}">
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="0,0,4,0">
+       <TextBlock Text="MOD-DETAILS" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+       <Border Background="#080F16" CornerRadius="6" Height="128">
+        <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+       </Border>
+       <TextBlock x:Name="DetailTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,12,0,6"/>
+       <TextBlock x:Name="DetailPath" TextWrapping="Wrap" Style="{StaticResource Sub}"/>
+       <Border Height="1" Background="{StaticResource Line}" Margin="0,14"/>
+       <TextBlock x:Name="DetailId" FontSize="13" TextWrapping="Wrap"/>
+       <TextBlock x:Name="DetailState" Margin="0,6,0,0" TextWrapping="Wrap" Style="{StaticResource Sub}"/>
+       <TextBlock x:Name="DetailDate" Margin="0,6,0,0" TextWrapping="Wrap" Style="{StaticResource Sub}"/>
+       <TextBlock x:Name="PictureNote" TextWrapping="Wrap" Foreground="{StaticResource Ember}" FontSize="12" Margin="0,6,0,0"/>
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+   </Grid>
+   <DockPanel Grid.Row="4">
+    <Button DockPanel.Dock="Right" x:Name="PlayMenu" Content="Spiel &amp; Modliste" Click="OpenPlay" Margin="8,0,0,0" Padding="10,2" MinHeight="26" VerticalAlignment="Center" BorderBrush="{StaticResource Ice}"/>
+    <Button DockPanel.Dock="Right" Content="Diagnose" Click="OpenDiagnosis" Margin="8,0,0,0" Padding="9,2" MinHeight="26" VerticalAlignment="Center"/>
+    <Button x:Name="ScanButton" Content="Neu scannen" Click="ScanClicked" DockPanel.Dock="Right" Padding="9,2" MinHeight="26" VerticalAlignment="Center"/>
+    <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,0,10,0" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+   </DockPanel>
+  </Grid>
+ </Grid>
+</Window>

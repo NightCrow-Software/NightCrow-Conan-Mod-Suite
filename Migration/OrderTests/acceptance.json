@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "name": "01 · Reihenfolge",
+      "mods": [
+        {
+          "workshop_id": "900002",
+          "pak": "Ziel/Zitadelle.pak"
+        },
+        {
+          "pak": "Lokal/Ödland.pak",
+          "local": true
+        },
+        {
+          "workshop_id": "900001",
+          "pak": "Basis/Kern.pak"
+        },
+        {
+          "workshop_id": "900002",
+          "pak": "Ergänzung/Zitadelle.pak"
+        },
+        {
+          "workshop_id": "900003",
+          "pak": "A_Patch.pak"
+        }
+      ]
+    },
+    {
+      "name": "02 · Umgekehrt",
+      "mods": [
+        {
+          "workshop_id": "900003",
+          "pak": "A_Patch.pak"
+        },
+        {
+          "workshop_id": "900002",
+          "pak": "Ergänzung/Zitadelle.pak"
+        },
+        {
+          "workshop_id": "900001",
+          "pak": "Basis/Kern.pak"
+        },
+        {
+          "pak": "Lokal/Ödland.pak",
+          "local": true
+        },
+        {
+          "workshop_id": "900002",
+          "pak": "Ziel/Zitadelle.pak"
+        }
+      ]
+    },
+    {
+      "name": "03 · Vanilla",
+      "mods": []
+    },
+    {
+      "name": "04 · Langliste",
+      "mods": [
+        {
+          "workshop_id": "910000",
+          "pak": "Test/Teil_74.pak"
+        },
+        {
+          "workshop_id": "910000",
+          "pak": "Test/Teil_73.pak"
+        },
+        {
+          "workshop_id": "910001",
+          "pak": "Test/Teil_72.pak"
+        },
+        {
+          "workshop_id": "910001",
+          "pak": "Test/Teil_71.pak"
+        },
+        {
+          "workshop_id": "910002",
+          "pak": "Test/Teil_70.pak"
+        },
+        {
+          "workshop_id": "910002",
+          "pak": "Test/Teil_69.pak"
+        },
+        {
+          "workshop_id": "910003",
+          "pak": "Test/Teil_68.pak"
+        },
+        {
+          "workshop_id": "910003",
+          "pak": "Test/Teil_67.pak"
+        },
+        {
+          "workshop_id": "910004",
+          "pak": "Test/Teil_66.pak"
+        },
+        {
+          "workshop_id": "910004",
+          "pak": "Test/Teil_65.pak"
+        },
+        {
+          "workshop_id": "910005",
+          "pak": "Test/Teil_64.pak"
+        },
+        {
+          "workshop_id": "910005",
+          "pak": "Test/Teil_63.pak"
+        },
+        {
+          "workshop_id": "910006",
+          "pak": "Test/Teil_62.pak"
+        },
+        {
+          "workshop_id": "910006",
+          "pak": "Test/Teil_61.pak"
+        },
+        {
+          "workshop_id": "910007",
+          "pak": "Test/Teil_60.pak"
+        },
+        {
+          "workshop_id": "910007",
+          "pak": "Test/Teil_59.pak"
+        },
+        {
+          "workshop_id": "910008",
+          "pak": "Test/Teil_58.pak"
+        },
+        {
+          "workshop_id": "910008",
+          "pak": "Test/Teil_57.pak"
+        },
+        {
+          "workshop_id": "910009",
+          "pak": "Test/Teil_56.pak"
+        },
+        {
+          "workshop_id": "910009",
+          "pak": "Test/Teil_55.pak"
+        },
+        {
+          "workshop_id": "910010",
+          "pak": "Test/Teil_54.pak"
+        },
+        {
+          "workshop_id": "910010",
+          "pak": "Test/Teil_53.pak"
+        },
+        {
+          "workshop_id": "910011",
+          "pak": "Test/Teil_52.pak"
+        },
+        {
+          "workshop_id": "910011",
+          "pak": "Test/Teil_51.pak"
+        },
+        {
+          "workshop_id": "910012",
+          "pak": "Test/Teil_50.pak"
+        },
+        {
+          "workshop_id": "910012",
+          "pak": "Test/Teil_49.pak"
+        },
+        {
+          "workshop_id": "910013",
+          "pak": "Test/Teil_48.pak"
+        },
+        {
+          "workshop_id": "910013",
+          "pak": "Test/Teil_47.pak"
+        },
+        {
+          "workshop_id": "910014",
+          "pak": "Test/Teil_46.pak"
+        },
+        {
+          "workshop_id": "910014",
+          "pak": "Test/Teil_45.pak"
+        },
+        {
+          "workshop_id": "910015",
+          "pak": "Test/Teil_44.pak"
+        },
+        {
+          "workshop_id": "910015",
+          "pak": "Test/Teil_43.pak"
+        },
+        {
+          "workshop_id": "910016",
+          "pak": "Test/Teil_42.pak"
+        },
+        {
+          "workshop_id": "910016",
+          "pak": "Test/Teil_41.pak"
+        },
+        {
+          "workshop_id": "910017",
+          "pak": "Test/Teil_40.pak"
+        },
+        {
+          "workshop_id": "910017",
+          "pak": "Test/Teil_39.pak"
+        },
+        {
+          "workshop_id": "910018",
+          "pak": "Test/Teil_38.pak"
+        },
+        {
+          "workshop_id": "910018",
+          "pak": "Test/Teil_37.pak"
+        },
+        {
+          "workshop_id": "910019",
+          "pak": "Test/Teil_36.pak"
+        },
+        {
+          "workshop_id": "910019",
+          "pak": "Test/Teil_35.pak"
+        },
+        {
+          "workshop_id": "910020",
+          "pak": "Test/Teil_34.pak"
+        },
+        {
+          "workshop_id": "910020",
+          "pak": "Test/Teil_33.pak"
+        },
+        {
+          "workshop_id": "910021",
+          "pak": "Test/Teil_32.pak"
+        },
+        {
+          "workshop_id": "910021",
+          "pak": "Test/Teil_31.pak"
+        },
+        {
+          "workshop_id": "910022",
+          "pak": "Test/Teil_30.pak"
+        },
+        {
+          "workshop_id": "910022",
+          "pak": "Test/Teil_29.pak"
+        },
+        {
+          "workshop_id": "910023",
+          "pak": "Test/Teil_28.pak"
+        },
+        {
+          "workshop_id": "910023",
+          "pak": "Test/Teil_27.pak"
+        },
+        {
+          "workshop_id": "910024",
+          "pak": "Test/Teil_26.pak"
+        },
+        {
+          "workshop_id": "910024",
+          "pak": "Test/Teil_25.pak"
+        },
+        {
+          "workshop_id": "910025",
+          "pak": "Test/Teil_24.pak"
+        },
+        {
+          "workshop_id": "910025",
+          "pak": "Test/Teil_23.pak"
+        },
+        {
+          "workshop_id": "910026",
+          "pak": "Test/Teil_22.pak"
+        },
+        {
+          "workshop_id": "910026",
+          "pak": "Test/Teil_21.pak"
+        },
+        {
+          "workshop_id": "910027",
+          "pak": "Test/Teil_20.pak"
+        },
+        {
+          "workshop_id": "910027",
+          "pak": "Test/Teil_19.pak"
+        },
+        {
+          "workshop_id": "910028",
+          "pak": "Test/Teil_18.pak"
+        },
+        {
+          "workshop_id": "910028",
+          "pak": "Test/Teil_17.pak"
+        },
+        {
+          "workshop_id": "910029",
+          "pak": "Test/Teil_16.pak"
+        },
+        {
+          "workshop_id": "910029",
+          "pak": "Test/Teil_15.pak"
+        },
+        {
+          "workshop_id": "910030",
+          "pak": "Test/Teil_14.pak"
+        },
+        {
+          "workshop_id": "910030",
+          "pak": "Test/Teil_13.pak"
+        },
+        {
+          "workshop_id": "910031",
+          "pak": "Test/Teil_12.pak"
+        },
+        {
+          "workshop_id": "910031",
+          "pak": "Test/Teil_11.pak"
+        },
+        {
+          "workshop_id": "910032",
+          "pak": "Test/Teil_10.pak"
+        },
+        {
+          "workshop_id": "910032",
+          "pak": "Test/Teil_09.pak"
+        },
+        {
+          "workshop_id": "910033",
+          "pak": "Test/Teil_08.pak"
+        },
+        {
+          "workshop_id": "910033",
+          "pak": "Test/Teil_07.pak"
+        },
+        {
+          "workshop_id": "910034",
+          "pak": "Test/Teil_06.pak"
+        },
+        {
+          "workshop_id": "910034",
+          "pak": "Test/Teil_05.pak"
+        },
+        {
+          "workshop_id": "910035",
+          "pak": "Test/Teil_04.pak"
+        },
+        {
+          "workshop_id": "910035",
+          "pak": "Test/Teil_03.pak"
+        },
+        {
+          "workshop_id": "910036",
+          "pak": "Test/Teil_02.pak"
+        },
+        {
+          "workshop_id": "910036",
+          "pak": "Test/Teil_01.pak"
+        }
+      ]
+    }
+  ]
+}

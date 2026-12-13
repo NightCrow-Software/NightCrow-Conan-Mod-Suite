@@ -20,3 +20,7 @@ Alle Dateisystemtests mit temporären, synthetischen Spiel-/Steam-Verzeichnissen
 | Live-Spielstart | Testkopie, tatsächliche Liste prüfen, Steam-Start, Serverbeitritt bei gleichen Mods; keine Garantie bei Updates |
 
 Freigabeprotokoll je Phase: Version/Commit, Datum, Umgebung, Befehl, Ergebnis, Artefakt-SHA256, offene Risiken, Tester/Freigabe. Windows-CI und Kompilierung ersetzen keine praktische Abnahme. Bei Fehler: keine Stable-Freigabe, Rückfall auf vorherige EXE aus Original-ZIP; portable Daten separat sichern/wiederherstellen. Keine modded Spielstände mit falscher Liste öffnen.
+
+## F03 · Regression aus der Zwischenabnahme
+
+[Prüfpunkte 10 und 11 sowie Workshop-Szenarien](ZWISCHENABNAHME.md) vor und nach dem UI-Wechsel prüfen. Automatisierte Testprofile und persönliche Bestätigung getrennt protokollieren.

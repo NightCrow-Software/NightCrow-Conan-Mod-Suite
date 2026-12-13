@@ -1,7 +1,7 @@
 name: Windows
 on:
   pull_request:
-    branches: [main, fix/f01-stabilisierung]
+    branches: [main, fix/f01-stabilisierung, feature/f02-wpf-migration, feature/f03-launcher, codex/f04-profile, codex/f05-workshop, codex/f06-diagnose]
   push:
     branches: [main]
   workflow_dispatch:
@@ -27,8 +27,25 @@ jobs:
           cache: false
       - run: ./scripts/Test.ps1
       - run: ./scripts/Build.ps1
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.405'
+      - run: ./scripts/Compare.ps1
+      - run: ./scripts/Publish-Check.ps1
+      - name: WPF-Selbsttest ohne Spielzugriff
+        run: |
+          & ./build/ProfileCheck/NightCrow.ProfileCheck.exe --self-test | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'WPF-Selbsttest fehlgeschlagen' }
+      - run: ./scripts/Publish-Launcher.ps1
+      - name: F07 ohne Spielzugriff und Netzwerk prüfen
+        run: |
+          & ./build/Launcher-F07/NightCrow.ConanModSuite.exe --self-test | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher-Selbsttest fehlgeschlagen' }
       - name: Prüfsumme und Herkunft
         run: |
+          $wpf = (Get-FileHash build/Launcher-F07/NightCrow.ConanModSuite.exe).Hash
+          "$wpf  NightCrow.ConanModSuite.exe" | Set-Content build/Launcher-F07/SHA256SUMS.txt
+          "$env:GITHUB_SHA $env:GITHUB_RUN_ID" | Set-Content build/Launcher-F07/BUILD.txt
           $hash = (Get-FileHash build/*.exe).Hash
           "$hash  NightCrow-Conan-Mod-Manager.exe" | Set-Content build/SHA256SUMS.txt
           "$env:GITHUB_SHA $env:GITHUB_RUN_ID" | Set-Content build/BUILD.txt
@@ -36,6 +53,18 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: NC-CMS-Go-${{ github.sha }}
-          path: build/
+          path: |
+            build/NightCrow-Conan-Mod-Manager.exe
+            build/SHA256SUMS.txt
+            build/BUILD.txt
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Privater Windows-Prüfbuild
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: github.event.repository.private == true && (github.event_name == 'push' || github.event_name == 'pull_request')
+        with:
+          name: NC-CMS-WPF-${{ github.sha }}
+          path: build/Launcher-F07/
           retention-days: 3
           if-no-files-found: error
