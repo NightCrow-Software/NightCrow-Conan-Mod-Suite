@@ -74,3 +74,8 @@ Keine produktiven Profile oder Spielmoddateien sind enthalten. Original-ZIPs bef
 ## F06 · Diagnose und Hinweise
 
 [Prüfanleitung](docs/F06-BERICHT.md) für den aktuellen Launcher in build/Launcher-F06. Diagnose unten rechts öffnet die lokale Log-, Regel-, Zeit- und SHA-256-Prüfung. Für die Beispiele im Offline-Modus starten. Die vorherigen Abschnitte beschreiben frühere Prüfstände.
+
+
+## F07 · Spiel und Modliste
+
+[Prüfanleitung und Rückfall](docs/F07-BERICHT.md) für build/Launcher-F07. Spiel & Modliste unten rechts öffnet die Vorschau. Die bestätigte Anwendung schreibt jetzt die echte Modliste. Die Simulation mit den eingebauten Testprofilen bleibt schreibgeschützt. Für den ersten Start eine Profilkopie verwenden. Alle vorherigen Abschnitte beschreiben frühere Prüfstände.
