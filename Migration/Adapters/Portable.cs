@@ -33,7 +33,24 @@ public static class Portable
 
     public static Imported Read(byte[] data)
     {
-        using var doc = JsonDocument.Parse(data, new JsonDocumentOptions { MaxDepth = 16 });
+        ReadOnlyMemory<byte> json = data;
+        if (json.Span.StartsWith(System.Text.Encoding.UTF8.Preamble)) json = json[3..];
+        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 16 });
+        var root = doc.RootElement;
+        if (root.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException("Bitte die vollständige Profiles.json aus dem Go-Manager wählen.");
+        bool Has(string key) => root.EnumerateObject().Any(p => p.Name.Equals(key, StringComparison.OrdinalIgnoreCase));
+        if (Has("runtimeOptions") || (Has("runtimeTarget") && Has("targets")))
+            throw new InvalidDataException("Das ist eine .NET-Programmdatei. Bitte Profiles.json neben der Go-EXE wählen.");
+        if (Has("last_profile"))
+            throw new InvalidDataException("Diese Datei enthält Einstellungen. Die Modlisten stehen in Profiles.json.");
+        if (!Has("profiles") && Has("name") && Has("mods"))
+            throw new InvalidDataException("Einzelprofil erkannt. Bitte die vollständige Profiles.json aus dem Go-Manager wählen.");
+        if (!Has("version") || !Has("profiles"))
+            throw new InvalidDataException("Die Felder version und profiles fehlen oder sind unvollständig. Bitte Profiles.json wählen.");
+        var version = root.EnumerateObject().First(p => p.Name.Equals("version", StringComparison.OrdinalIgnoreCase)).Value;
+        if (version.ValueKind != JsonValueKind.Number || !version.TryGetInt32(out int v) || v != 1)
+            throw new InvalidDataException("Unterstützt wird nur Version 1 der Profiles.json.");
         Check(doc.RootElement);
         var store = doc.RootElement.Deserialize<Store>(Options) ?? throw new InvalidDataException();
         store.Validate();

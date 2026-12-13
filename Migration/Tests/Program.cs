@@ -10,6 +10,21 @@ static void Require(bool value, string what)
 var root = Directory.CreateTempSubdirectory("nc-fixture-");
 try
 {
+    foreach (var (json, hint) in new[] {
+        ("{\"runtimeOptions\":{}}", "Programmdatei"),
+        ("{\"runtimeTarget\":{},\"targets\":{}}", "Programmdatei"),
+        ("{\"last_profile\":\"Test\"}", "Einstellungen"),
+        ("{\"version\":2,\"profiles\":[]}", "Version"),
+        ("{\"name\":\"Test\",\"mods\":[]}", "Einzelprofil"),
+        ("[]", "Profiles.json")
+    })
+    {
+        try { Portable.Read(Encoding.UTF8.GetBytes(json)); throw new Exception("Falsche Datei akzeptiert"); }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException)
+        { Require(ex.Message.Contains(hint), "Hinweis fehlt: "+hint); }
+    }
+    var bom = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes("{\"version\":1,\"profiles\":[]}")).ToArray();
+    Require(Portable.Read(bom).Original.Span.SequenceEqual(bom),"BOM muss erhalten bleiben");
     var wk = Path.Combine(root.FullName, "steamapps/workshop/content/440900");
     var local = Path.Combine(root.FullName, "steamapps/common/Conan Exiles/ConanSandbox/Mods");
     Directory.CreateDirectory(local);

@@ -10,8 +10,9 @@
   </Grid.RowDefinitions>
   <TextBlock Text="NightCrow   /   Profilprüfung" FontWeight="SemiBold" FontSize="24" Foreground="#EAC18C"/>
   <DockPanel Grid.Row="1" Margin="0,18,0,16">
-   <Button x:Name="OpenButton" Click="OpenProfile" Padding="16,8" Content="_Profildatei öffnen"/>
-   <TextBlock Text="Nur lesen · Keine Änderungen am Spiel" Margin="18,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   <Button x:Name="OpenButton" Click="OpenProfile" Padding="16,8" Content="_Profildatei öffnen …"/>
+   <Button x:Name="ExampleButton" Click="OpenExample" Padding="16,8" Margin="10,0,0,0" Content="_Testprofile laden"/>
+   <TextBlock Text="Nur Lesezugriff" Margin="18,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
   </DockPanel>
   <Grid Grid.Row="2">
    <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
@@ -27,6 +28,6 @@
     </DataGrid.Columns>
    </DataGrid>
   </Grid>
-  <TextBlock x:Name="Status" Grid.Row="3" Margin="0,16,0,0" TextWrapping="Wrap" Text="Eine Kopie der Profiles.json auswählen."/>
+  <TextBlock x:Name="Status" Grid.Row="3" Margin="0,16,0,0" TextWrapping="Wrap" Text="Wähle die Profiles.json neben der Go-EXE oder eine Kopie davon. Die Testprofile verwenden nur Beispieldaten."/>
  </Grid>
 </Window>

@@ -6,7 +6,7 @@ namespace NightCrow.Desktop;
 
 public partial class App : Application
 {
-    protected override void OnStartup(StartupEventArgs e)
+    protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         if (e.Args is ["--self-test"])
@@ -17,7 +17,7 @@ public partial class App : Application
                 var window = new MainWindow();
                 var input = new Store(1,[new Profile("Test",[new Mod("Ö.pak",Local:true)])]);
                 window.Display(Portable.Read(Portable.Encode(input)));
-                var ok = window.HasSample;
+                var ok = window.HasSample && await window.CheckFilesAsync();
                 window.Close();
                 Shutdown(ok ? 0 : 1);
             }
