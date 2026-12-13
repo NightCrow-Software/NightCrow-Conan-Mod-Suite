@@ -1,6 +1,6 @@
 # NC-CMS F01 · Stabilisierung der 1.2-Referenz
 
-> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 9/11 bestanden. F01 praktisch abgenommen, Workshop 74 geladen und 0 offen. WPF-Profilkopie und Reihenfolge bleiben offen. Frühere Statusangaben unten sind historisch.
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 10/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Der vollständige praktische Vergleich der Reihenfolge mit Go steht noch aus. Frühere Statusangaben unten sind historisch.
 
 Stand 13.12.2026 · [Issue #1](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues/1) · praktische Abnahme offen
 

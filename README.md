@@ -1,6 +1,6 @@
 # NightCrow – Conan Mod Manager / Mod Suite
 
-> [Korrigierte Zwischenabnahme](docs/ZWISCHENABNAHME.md) · 9/11 bestanden. F01 praktisch abgenommen, Workshop 74 geladen und 0 offen. WPF-Profilkopie und Reihenfolge bleiben offen. Frühere Statusangaben unten sind historisch.
+> [Korrigierte Zwischenabnahme](docs/ZWISCHENABNAHME.md) · 10/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Der vollständige praktische Vergleich der Reihenfolge mit Go steht noch aus. Frühere Statusangaben unten sind historisch.
 
 Entwicklungsbasis: 1.2 Launcher Edition, 13.12.2026. Ziel: Version 2.0 als portabler, deutschsprachiger Gaming-Launcher zur Verwaltung und Auswahl von Modprofilen vor Spielstart.
 

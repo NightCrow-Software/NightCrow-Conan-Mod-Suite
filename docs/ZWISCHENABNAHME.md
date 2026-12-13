@@ -1,6 +1,8 @@
 # Zwischenabnahme F01/F02 · 13.12.2026
 
-**9 von 11 bestanden, 2 offen, 0 bestätigte Fehler.** Quelle ist die korrigierte praktische Rückmeldung der Projektleitung. Der erste Stand 7/11 ist überholt. Die beiden Workshop-Anzeigen waren zunächst ungeprüft, weil der manuelle Abruf übersehen wurde. Die Projektleitung hat F01 praktisch abgenommen. Eine Stable-Freigabe steht aus.
+**10 von 11 bestanden, 1 offen.** Die Projektleitung hat das Laden eines bestehenden Profils mit 67 Einträgen im WPF-Prüfbuild bestätigt. Der vollständige praktische Vergleich der Reihenfolge mit Go steht noch aus. [Windows-CI des Prüfbuilds](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/actions/runs/49104433739) erfolgreich. Private Profildaten und Screenshots werden nicht übernommen.
+
+Die früheren Stände 7/11 und 9/11 sind überholt. Die beiden Workshop-Anzeigen waren zunächst ungeprüft, weil der manuelle Abruf übersehen wurde. Die Projektleitung hat F01 praktisch abgenommen. Eine Stable-Freigabe steht aus.
 
 | Nr. | Praktischer Prüfpunkt | Ergebnis |
 |---|---|---|
@@ -13,7 +15,7 @@
 | 7 | WPF-Prüfbuild startet fehlerfrei | Bestanden |
 | 8 | Workshop-Modnamen werden angezeigt | Bestanden |
 | 9 | Workshop-Vorschaubilder werden angezeigt | Bestanden |
-| 10 | WPF liest eine Kopie eines bestehenden Profils | Offen, praktisch unbestätigt |
+| 10 | WPF liest eine Kopie eines bestehenden Profils | Bestanden |
 | 11 | Reihenfolge in Go und WPF stimmt für das bestehende Profil überein | Offen, praktisch unbestätigt |
 
 Nach „Workshop-Daten laden“ wurden 74 Workshop-Einträge erfolgreich geladen, 0 blieben offen. Dies belegt die Punkte 8 und 9 im berichteten Lauf. Die Anzahl ist kein zusätzlicher Prüfpunkt. Die Zuordnung zu den Builds erfolgt über die Bezeichnungen der Projektleitung. Ein Hashvergleich auf dem Zweitrechner wurde nicht gemeldet.
@@ -28,11 +30,11 @@ Für F03 vorgesehen, noch nicht implementiert:
 - Offline, fehlende IDs, Teilantworten, HTTP 403/429/503, Timeout, beschädigter oder nicht speicherbarer Cache sowie blockierte, zu große oder ungültige Bilder unterscheidbar melden. Bei Ausfall letzten gültigen Stand behalten. Keine privaten Pfade, Profilnamen oder vollständigen URLs protokollieren.
 - Mit verzögerten Antworten, fehlendem Netz, 51 und 74 IDs sowie manuellem Wiederholen testen. Titel oder Bilder dürfen Reihenfolge und Identität nie verändern. Das neue NightCrow-Branding und die Rechteprüfung bleiben Teil des F03-Auftrags.
 
-## Noch ausstehende Praxisprüfung und F03-Regression
+## Prüfablauf und F03-Regression
 
 1. **Bestehende Kopie.** Bei geschlossener Anwendung eine Kopie der bisherigen Profiles.json in einen getrennten privaten Ordner legen. Nur diese Kopie im WPF-Prüfbuild über „Profildatei öffnen“ wählen. Profilanzahl und Auswahl mit Go vergleichen. Die Kopie muss unverändert bleiben.
 2. **Ladereihenfolge.** In beiden Ansichten dasselbe gespeicherte Profil ohne ungespeicherte Änderungen wählen. Anzahl und alle Positionen inklusive vollständigem relativem PAK-Pfad, Workshop-ID bzw. lokal vergleichen. In Go bei gleichen Titeln die Details nutzen. Keine Liste anwenden und kein Spiel starten. Für Abweichungen reichen anonymisierte Positionen und Beobachtungen.
-3. Beide Punkte bis zur persönlichen Bestätigung offen lassen und bei F03 nach jeder Änderung der Darstellung erneut prüfen. Keine echten Dateien an Issues anhängen.
+3. Beide Punkte bei F03 nach jeder Änderung der Darstellung erneut prüfen. Keine echten Dateien an Issues anhängen.
 
 ## Automatisierte Ergänzung
 
@@ -42,7 +44,7 @@ Die synthetischen Daten und [Sollwerte](../Migration/OrderTests/ANLEITUNG.md) si
 
 ## Nachtrag zur Dateiauswahl (Issue #2)
 
-Der frühere Dateidialog zeigte auch Programmkonfigurationen an. Die allgemeine Meldung ließ sich mit diesen Dateien erklären. Welche konkrete Exportdatei ausgewählt wurde, ist unbekannt. Die praktische Profilprüfung bleibt wegen der gemeldeten Ablehnung offen. Die Reihenfolge wurde dadurch nicht bestätigt. Gesamtstand 9/11.
+Der frühere Dateidialog zeigte auch Programmkonfigurationen an. Die allgemeine Meldung ließ sich mit diesen Dateien erklären. Welche konkrete Exportdatei ausgewählt wurde, ist unbekannt. Die erneute Prüfung hat das Laden bestätigt. Damit ist der zuvor offene Punkt 10 bestanden.
 
 Der neue Prüfbuild filtert zuerst auf Profiles*.json und go-v1.json. Umbenannte Kopien lassen sich unter „Alle JSON-Dateien“ wählen. „Testprofile laden“ nutzt ausschließlich mitgelieferte Beispiele. Testdaten sind in der Statuszeile gekennzeichnet. Die Go-Anwendung speichert beim Speichern von Profilen eine gemeinsame Profiles.json neben der Go-EXE. Die Dateien mit den Endungen .deps.json und .runtimeconfig.json gehören zur Anwendung.
 

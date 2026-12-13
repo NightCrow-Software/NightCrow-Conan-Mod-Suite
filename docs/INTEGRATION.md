@@ -1,6 +1,6 @@
 # NC-CMS · Integration A bis D · 13.12.2026
 
-> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 9/11 bestanden. F01 praktisch abgenommen, Workshop 74 geladen und 0 offen. WPF-Profilkopie und Reihenfolge bleiben offen. Frühere Statusangaben unten sind historisch.
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 10/11 bestanden. F01 praktisch abgenommen. WPF lädt das bestehende Profil mit 67 Einträgen. Der vollständige praktische Vergleich der Reihenfolge mit Go steht noch aus. Frühere Statusangaben unten sind historisch.
 
 **Entscheidungsstand:** F00 abgenommen, F01 und F02 zur Prüfung. Go bleibt die Referenz. Die C#-Migration umfasst einen überprüfbaren Teil der Anwendung. Keine Stable-Freigabe und kein Beginn von F03.
 
