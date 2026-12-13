@@ -1,5 +1,7 @@
 # Historische Abnahme – Stand 13.12.2026
 
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 9/11 bestanden. F01 praktisch abgenommen, Workshop 74 geladen und 0 offen. WPF-Profilkopie und Reihenfolge bleiben offen. Frühere Statusangaben unten sind historisch.
+
 ## 1.0 – vom Anwender bestätigt (11/11)
 - [x] Anwendung startet fehlerfrei
 - [x] Conan wird automatisch gefunden

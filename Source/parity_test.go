@@ -112,3 +112,34 @@ func TestReadBack(t *testing.T) {
 	}
 	t.Logf("%d gültige Stores in Go identisch zurückgelesen", n)
 }
+
+// Die Abnahmedatei wird mit der unveränderten Go-Speicherfunktion erzeugt.
+func TestOrderFixture(t *testing.T) {
+	dir := os.Getenv("NC_PARITY_DIR")
+	if dir == "" {
+		t.Skip("Nur über Compare.ps1")
+	}
+	s, e := loadStore(filepath.Join(dir, "acceptance.json"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if len(s.Profiles) != 4 {
+		t.Fatal("Profilzahl")
+	}
+	for i, n := range []int{5, 5, 0, 74} {
+		if len(s.Profiles[i].Mods) != n {
+			t.Fatal("Zeilenzahl", i)
+		}
+	}
+	target := filepath.Join(dir, "go-v1.json")
+	if _, e := os.Lstat(target); !os.IsNotExist(e) {
+		t.Fatal("Ziel existiert")
+	}
+	if e = saveStore(target, s); e != nil {
+		t.Fatal(e)
+	}
+	loaded, e := loadStore(target)
+	if e != nil || !reflect.DeepEqual(s, loaded) {
+		t.Fatal("Go-Reihenfolge verändert")
+	}
+}

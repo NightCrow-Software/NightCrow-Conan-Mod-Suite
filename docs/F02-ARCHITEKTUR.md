@@ -1,5 +1,7 @@
 # NC-CMS F02 · Architekturentscheidung zur Abnahme
 
+> [Korrigierte Zwischenabnahme](ZWISCHENABNAHME.md) · 9/11 bestanden. F01 praktisch abgenommen, Workshop 74 geladen und 0 offen. WPF-Profilkopie und Reihenfolge bleiben offen. Frühere Statusangaben unten sind historisch.
+
 Stand 13.12.2026 · [Issue #2](https://github.com/NightCrow-Software/NightCrow-Conan-Mod-Suite/issues/2) · vor F03 anhalten
 
 ## Entscheidungsvorlage
