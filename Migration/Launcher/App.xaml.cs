@@ -18,6 +18,12 @@ public partial class App : Application
             var temp = Directory.CreateTempSubdirectory("nc-f03-");
             try
             {
+                var steam = Directory.CreateDirectory(Path.Combine(temp.FullName, "steamapps"));
+                var manifest = Path.Combine(steam.FullName, "appmanifest_440900.acf");
+                File.WriteAllText(manifest, "\"installdir\"  \"Testordner\"");
+                if (Path.GetFileName(Discovery.GameFolder(temp.FullName)) != "Testordner") throw new InvalidOperationException();
+                File.WriteAllText(manifest, "\"installdir\"  \"../andere\"");
+                if (Path.GetFileName(Discovery.GameFolder(temp.FullName)) != "Conan Exiles") throw new InvalidOperationException();
                 var shell = new Shell(temp.FullName, true);
                 await shell.Check(e.Args[0] == "--preview");
                 shell.Close();
@@ -53,7 +59,7 @@ public partial class Shell
             frame.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(frame));
-            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F04-" + name + ".png"));
+            using var file = File.Create(Path.Combine(AppContext.BaseDirectory, "F07-" + name + ".png"));
             encoder.Save(file);
         }
         Render(); Draw("Start", 1280, 790);
@@ -61,6 +67,19 @@ public partial class Shell
         Verify(example);
         Verify(Profiles.Items.Count == 4 && Mods.Items.Count == 5);
         Draw("Klein", 760, 525); Draw("Profil", 1280, 790);
+        var diagnosis = new Diagnosis(draft, new ScanResult([], 0, 0), feed);
+        var examples = Path.Combine(AppContext.BaseDirectory, "Beispiele");
+        Verify(NightCrow.Adapters.Inspection.Rules(Path.Combine(examples, "Regeln-Beispiel.txt"), draft!).Length == 2);
+        Verify(NightCrow.Adapters.Inspection.Log(Path.Combine(examples, "Log-Beispiel.txt"), default).Length == 2);
+        diagnosis.Sample();
+        Verify(diagnosis.Results.Items.Count == 4 && diagnosis.Confirm.IsEnabled && !diagnosis.Dates.IsEnabled);
+        Draw("Diagnose", 950, 680, diagnosis);
+        diagnosis.Close();
+        var play = new Play(draft, new ScanResult([], 0, 0), null, true);
+        play.Present(new NightCrow.Adapters.GamePlan(draft!, [], [], draft!.Mods.Select(m => m.Pak).ToArray(), false));
+        Verify(play.Order.Items.Count == 5 && !play.Write.IsEnabled && !play.Launch.IsEnabled);
+        Draw("Spiel", 940, 620, play);
+        play.Close();
         var tools = Tools();
         Verify(tools.Rows.Items.Count == 5);
         Verify(tools.Build(false).Profiles.Single().Mods.SequenceEqual(((ProfileRow)Profiles.Items[1]).Profile.Mods));
@@ -68,10 +87,20 @@ public partial class Shell
         tools.NewName.Text = "Kopie";
         Verify(tools.Build(true).Profiles.Length == 5);
         Verify(tools.Backup.IsEnabled);
-        tools.Close();
-        var emptyTools=new ToolsWindow([],null,null,default,new ScanResult([],0,0));
+
+        var emptyTools = new ToolsWindow([], null, null, default, new ScanResult([], 0, 0));
         Verify(!emptyTools.Actions.IsEnabled && !emptyTools.Backup.IsEnabled);
         emptyTools.Close();
+        var server = tools.ServerDialog();
+        server.ValidateList();
+        Verify(server.Apply.IsEnabled && !server.Fetch.IsEnabled);
+        Draw("Server", 940, 600, server);
+        server.Input.Text = "900002";
+        Verify(!server.Apply.IsEnabled);
+        server.ValidateList();
+        Verify(!server.Apply.IsEnabled);
+        server.Close();
+        tools.Close();
         var order = draft!.Mods.ToArray();
         Go(2); Reorder(0, 4); Verify(Dirty && draft.Mods[4] == order[0]);
         Reorder(4, 0); Verify(!Dirty && order.SequenceEqual(draft.Mods));

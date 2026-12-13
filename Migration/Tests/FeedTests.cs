@@ -1,4 +1,5 @@
 using NightCrow.Adapters;
+using NightCrow.Domain;
 using System.Net;
 using System.Text.Json;
 
@@ -80,5 +81,48 @@ internal static class FeedTests
         files.Save("item-" + ids[0] + ".json", [0]);
         Check(new Feed(files, client).ReadCache(ids) == 1);
         Console.WriteLine("F03 Workshop und Bildcache bestanden.");
+        await ServerTests();
+    }
+
+    private static async Task ServerTests()
+    {
+        static void Check(bool success) { if (!success) throw new Exception("F05-Test fehlgeschlagen"); }
+        var stub = new Stub();
+        using var client = new HttpClient(stub);
+        const string sample = """
+        {"response":{"collectiondetails":[{"publishedfileid":"789","result":1,"children":[
+          {"publishedfileid":"123","sortorder":2,"filetype":0},
+          {"publishedfileid":"456","sortorder":1,"filetype":0}]}]}}
+        """;
+        var body = sample;
+        stub.Reply = async request =>
+        {
+            Check(request.Method == HttpMethod.Post && request.RequestUri!.Host == "api.steampowered.com");
+            Check(Uri.UnescapeDataString(await request.Content!.ReadAsStringAsync()) == "collectioncount=1&publishedfileids[0]=789");
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) };
+        };
+        var ids = await SteamCollection.Load(client, "https://steamcommunity.com/sharedfiles/filedetails/?id=789", default);
+        Check(ids.SequenceEqual(new[] { "456", "123" }));
+        try { await SteamCollection.Load(client, "https://example.org/?id=789", default); Check(false); } catch (InvalidDataException) { }
+        Check(stub.Calls == 1);
+        foreach (var bad in new[] { sample.Replace("123", "456"), sample.Replace("789", "999"), sample.Replace(":0", ":2"), sample.Replace(":2", ":1"), "{}" })
+        {
+            body = bad;
+            try { await SteamCollection.Load(client, "789", default); Check(false); } catch (InvalidDataException) { }
+        }
+        Installed[] library = [new(new("A.pak", "123"), "a"), new(new("B.pak", "123"), "b"), new(new("C.pak", "456"), "c"), new(new("D.pak", Local: true), "d")];
+        var rows = ServerList.Resolve("456\n123|B.pak\nlokal|D.pak\n123|A.pak", library);
+        Check(ServerList.Create("Test", rows).Mods.Select(m => m.Pak).SequenceEqual(new[] { "C.pak", "B.pak", "D.pak", "A.pak" }));
+        foreach (var bad in new[] { "", "123", "456,456", "123|../A.pak", "999", "456|A.pak" })
+        {
+            try { ServerList.Create("Test", ServerList.Resolve(bad, library)); Check(false); } catch (InvalidDataException) { }
+        }
+        Console.WriteLine("F05 Sammlung, Serverliste, Reihenfolge und Sperren bestanden.");
+        if (Environment.GetEnvironmentVariable("NC_COLLECTION_TEST_ID") is string id && Mod.IsId(id))
+        {
+            using var live = Feed.NewClient();
+            var items = await SteamCollection.Load(live, id, default);
+            Console.WriteLine($"F05 Live-Abruf: {items.Length} Einträge.");
+        }
     }
 }
